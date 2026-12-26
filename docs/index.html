@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d15">
+  <meta name="description" content="Explore Maxim Gurevich’s workspace, say hello to Pulse, and discover JDE and Digital Expert.">
+  <title>SomeMedic · The night shift</title>
+  <link rel="icon" type="image/png" href="art/heart.png">
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Return to GitHub">
+    <a href="https://github.com/SomeMedic">← SomeMedic on GitHub</a>
+    <a href="#pulse">Meet Pulse <img width="19" height="19" alt="" src="art/heart.png"></a>
+  </nav>
+  <h1><img class="hero" width="727" height="300" src="art/lab.svg" alt="Maxim Gurevich · CTO at MedVoice &amp; Assist Group · Rust, TypeScript, Python"></h1>
+  <div id="desk">
+    <section class="editor" aria-label="Explore the files in JDE">
+      <img id="source" width="464" height="277" src="art/tab-0.svg" alt="profile.json · SomeMedic. Developer tools and AI. Editor JDE on macOS. Pet Pulse.">
+      <div class="files" role="group" aria-label="Explorer">
+        <button aria-pressed="true" data-file="0">profile.json</button>
+        <button aria-pressed="false" data-file="1">projects.md</button>
+        <button aria-pressed="false" data-file="2">stack.toml</button>
+        <button aria-pressed="false" data-file="3">pulse.svg</button>
+      </div>
+    </section>
+    <section class="window" id="earth" aria-label="Earth at night">
+      <h2>earth.avif</h2>
+      <picture>
+        <source media="(prefers-reduced-motion:reduce)" srcset="art/earth.png">
+        <img src="art/earth.avif" width="494" height="430" alt="Rotating Earth with city lights at night">
+      </picture>
+      <div class="clock"><time id="local">UTC+3</time></div>
+    </section>
+  </div>
+  <section id="pulse" class="window" aria-label="Interact with Pulse">
+    <h2>pulse.svg</h2>
+    <div class="room">
+      <div class="cat">
+        <img id="sprite" alt="Pulse, a black cat with a mint collar" src="art/cat.svg" width="153" height="149">
+        <img id="reward" width="21" height="21" alt="" src="art/heart.png">
+      </div>
+      <div class="intro">
+        <h3>Pulse</h3>
+        <p role="status" aria-live="polite" id="message">Watching the build</p>
+      </div>
+      <img class="trace" src="art/trace.svg" alt="" width="250" height="67">
+      <div class="actions">
+        <button data-action="feed"><img src="art/feed.png" width="117" height="33" alt="Feed"></button>
+        <button data-action="pet"><img src="art/pet.png" width="117" height="33" alt="Pet"></button>
+        <button data-action="play"><img src="art/play.png" width="117" height="33" alt="Play"></button>
+      </div>
+    </div>
+    <div class="stats">
+      <strong id="level">Level 1</strong>
+      <progress aria-label="Progress to next level" max="12" value="0"></progress>
+      <span id="xp">0 / 12 XP</span>
+    </div>
+    <div id="counts"><span id="feed">0 meals</span><span id="pet">0 pets</span><span id="play">0 games</span><span id="storage">Saved in this browser</span></div>
+    <noscript>Turn on JavaScript to play with Pulse and open the editor files.</noscript>
+  </section>
+  <section class="projects" aria-label="My projects">
+    <a href="https://github.com/SomeMedic/JDE"><img src="art/ide-scene.svg" width="352" height="199" alt=""><strong>JDE</strong><p>Native IDE for macOS.</p></a>
+    <a href="https://github.com/SomeMedic/nic-msi-expert-test"><img src="art/expert-scene.svg" width="357" height="199" alt=""><strong>Digital Expert</strong><p>Search PDFs with citations.</p></a>
+  </section>
+  <footer>
+    <a href="https://github.com/SomeMedic">← Back to GitHub</a>
+    <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Earth imagery by NASA</a>
+  </footer>
+</main>
+</body>
+</html>

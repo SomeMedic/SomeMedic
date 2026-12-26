@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/time.svg", "destination": "/api/time" },
+    { "source": "/", "destination": "/api/time" }
+  ]
+}

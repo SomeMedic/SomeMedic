@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="464" height="277" viewBox="0 0 464 277">
+<title>Maxim’s workspace · JDE · pulse.svg</title>
+<style>
+svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono {font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+@keyframes caret {0%,49%{opacity:1}50%,100%{opacity:0}}
+.caret{animation:caret 1s step-end infinite}
+@keyframes tab {0%,24.85%{visibility:visible;opacity:1}25%,100%{visibility:hidden;opacity:0}}
+@keyframes reveal {0%{transform:scaleX(1)}6%,100%{transform:scaleX(0)}}
+@keyframes open {0%{transform:translate(0,3px)}2%,100%{transform:translate(0,0)}}
+.show{animation:tab 32s step-end infinite}
+.show:not(.primary){visibility:hidden;opacity:0}
+.show .ink{animation:open 32s ease-out infinite;animation-delay:inherit}
+.fill-line {transform-box:fill-box;transform-origin:100% 0;animation:reveal 32s steps(32) infinite}
+@media(prefers-reduced-motion:reduce){.fill-line{display:none}.primary{visibility:visible!important;opacity:1!important}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<g clip-path="url(#editor)">
+<rect x="0" y="0" width="464" height="277" rx="0" fill="#0c0f17" />
+<rect x="0" y="30" width="145" height="247" rx="0" fill="#151922" /><text x="22" y="68" font-size="12.3" fill="#b9bfca" class="mono">EXPLORER</text><rect x="144.6" y="30" width="1" height="247" rx="0" fill="#2c313b" />
+<g transform="translate(0 0)">
+<rect x="0" y="0" width="464" height="30" rx="0" fill="#1c2029" />
+<image x="8" y="5" width="55" height="20" preserveAspectRatio="none"  xlink:href="data:image/png;base64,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"/>
+<text x="232" y="19.689999999999998" font-size="13.4" fill="#f0f2fb" class="mono" text-anchor="middle" font-weight="500">JDE</text>
+</g>
+<rect x="145" y="78" width="319" height="1" rx="0" fill="#292f38" />
+
+
+
+<g class="mono " style="animation-delay:-8s">
+<rect x="0" y="159" width="145" height="26" rx="0" fill="#2a2e38" /><text x="25" y="99" font-size="12.9" fill="#c1c6d0" >profile.json</text>
+<text x="25" y="125" font-size="12.9" fill="#c1c6d0" >projects.md</text>
+<text x="25" y="151" font-size="12.9" fill="#c1c6d0" >stack.toml</text>
+<text x="25" y="177" font-size="12.9" fill="#fff" font-weight="600">pulse.svg</text>
+<rect x="145" y="45" width="141" height="35" rx="1" fill="#0c0f17" stroke="#2a303b"/>
+<rect x="145.8" y="46" width="139.4" height="1.8" rx="0" fill="#98ffda" />
+<rect x="146" y="76" width="139" height="6" rx="0" fill="#0c0f17" />
+<text x="163" y="67" font-size="13.4" fill="#f6f7fd" font-weight="500">pulse.svg</text>
+<text x="266" y="67" font-size="14.4" fill="#bdc4d1" >×</text>
+<g class="ink" xml:space="preserve">
+<text x="168" y="104" font-size="13.4" fill="#a9b0bf" >1</text>
+<text x="195" y="104" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;svg viewBox="0 0 120 120"&gt;</tspan></text>
+<text x="168" y="125.3" font-size="13.4" fill="#a9b0bf" >2</text>
+<text x="211" y="125.3" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;title&gt;</tspan>Pulse<tspan fill="#8ed8ff">&lt;/title&gt;</tspan></text>
+<text x="168" y="146.6" font-size="13.4" fill="#a9b0bf" >3</text>
+<text x="211" y="146.6" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;desc&gt;</tspan></text>
+<text x="168" y="167.9" font-size="13.4" fill="#a9b0bf" >4</text>
+<text x="225" y="167.9" font-size="13.4" fill="#f3f6fc" >Watching the build.</text>
+<text x="168" y="189.2" font-size="13.4" fill="#a9b0bf" >5</text>
+<text x="211" y="189.2" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;/desc&gt;</tspan></text>
+<text x="168" y="210.5" font-size="13.4" fill="#a9b0bf" >6</text>
+<text x="211" y="210.5" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;use href="#cat" /&gt;</tspan></text>
+<text x="168" y="231.8" font-size="13.4" fill="#a9b0bf" >7</text>
+<text x="195" y="231.8" font-size="13.4" fill="#f3f6fc" ><tspan fill="#8ed8ff">&lt;/svg&gt;</tspan></text>
+<rect x="247.642" y="220.10000000000002" width="7.5" height="14.7" rx="0" fill="#94fcd5" class="caret"/>
+</g>
+
+</g>
+</g><rect x="0.55" y="0.55" width="462.9" height="275.9" rx="11.6" fill="none" stroke="#484f5b" stroke-width="1.1"/>
+<defs>
+<clipPath id="editor"><rect x="0" y="0" width="464" height="277" rx="12" fill="white" /></clipPath><clipPath id="globe"><rect x="479" y="0" width="248" height="277" rx="12" fill="white" /></clipPath>
+</defs>
+</svg>
