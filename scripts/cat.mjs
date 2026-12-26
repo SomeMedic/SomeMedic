@@ -30,19 +30,39 @@ ${text(171,115,'Watching the build',16,'#c1c8d3')}
 ${ecg}
 </g>
 ${frame(727,183)}`;
-const defs=clip("panel",0,0,727,183,12)+catdefs;
+
 const btns=['feed','pet','play'];
 const view=(x,y,w,h)=>`width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"`;
-for(const [i,name] of btns.entries()){
- let pos=[0,72,128,183],y=pos[i],h=pos[i+1]-pos[i];
- const btn=`<g clip-path="url(#panel)">${box(579,0,151,183,0,'#090d15')}
-${box(579,0,151,29,0,'#1c2029')}
-${pic(name,594,[39,84,132][i],117,33)}
-</g>${frame(727,183)}`;
- out(name+'.svg',svg(name[0].toUpperCase()+name.slice(1)+' Pulse',view(581.6,y,145.4,h),btn,'',clip("panel",0,0,727,183,12)));
- out('pulse-'+(i+1)+'.svg',svg("Pulse · Watching the build",view(0,y,581.6,h),body,css,defs));
- copyFileSync('tiles/'+name+'.png','../docs/art/'+name+'.png');
+// Three linked rows keep all actions accessible in a GitHub profile.
+// Give the phone layout more height than GitHub's 21px text line box.
+for (const small of [false,true]) {
+  const rows = small ? [0,96,174,252] : [0,72,128,183]
+  const top = small ? [50,116,196] : [39,84,132]
+  const suffix = small ? '-small.svg' : '.svg'
+  const height = rows.at(-1)
+  const bar = small ? 40 : 29
+  const outline = frame(727,height)
+  const bounds = clip('panel',0,0,727,height,12)
+  const left = small ? `<g clip-path="url(#panel)">
+${box(0,0,727,height,0,'#090d15')}
+${titlebar(727,'pulse.svg',0,bar,20)}
+<g transform="translate(-4 -2) scale(1.35)">${cat}</g>
+${text(207,133,'Pulse',34,'#f7f7f9','font-weight="700"')}
+${text(207,161,'Watching the build',21,'#c1c8d3')}
+<g transform="translate(190 57) scale(.67)">${ecg}</g>
+</g>${outline}` : body
+  for(const [i,name] of btns.entries()) {
+    const y=rows[i], h=rows[i+1]-y
+    const btn = `<g clip-path="url(#panel)">
+${box(579,0,151,height,0,'#090d15')}
+${box(579,0,151,bar,0,'#1c2029')}
+${pic(name,small?585:594,top[i],small?135:117,small?38:33)}
+</g>${outline}`
+    out(name+suffix,svg(name[0].toUpperCase()+name.slice(1)+' Pulse',view(581.6,y,145.4,h),btn,'',bounds))
+    out('pulse-'+(i+1)+suffix,svg("Pulse · Watching the build",view(0,y,581.6,h),left,css,bounds+catdefs))
+  }
 }
+for(const name of btns)copyFileSync('tiles/'+name+'.png','../docs/art/'+name+'.png')
 out('cat.svg',svg('Pulse, a black cat with a glowing green collar',view(7,29,153,149),cat,css,catdefs));
 out('trace.svg',svg('Heart rhythm',view(329,80,250,67),ecg,css,flares));
 for(let k of ['heart','dots'])copyFileSync('tiles/'+k+'.png','../docs/art/'+k+'.png');
