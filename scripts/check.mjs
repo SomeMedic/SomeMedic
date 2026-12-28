@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { crc32 } from 'node:zlib'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import clock from '../clock/api/time.js'
@@ -7,8 +8,16 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = name => readFileSync(name, 'utf8')
 const readme = read('README.md')
 for (const [,src] of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
-  if (src.startsWith('https:')) assert.match(src,/^https:\/\/somemedic-pulse-clock\.vercel\.app\/time\.svg\?theme=noel(-still)?$/)
-  else assert(existsSync(src), 'Missing README asset '+src)
+  if(src.startsWith('https://somemedic-pulse-clock.vercel.app/')){
+    assert.match(src,/\/time\.svg\?theme=noel(-still)?$/)
+    continue
+  }
+  const asset = new URL(src)
+  assert.equal(asset.origin,'https://raw.githubusercontent.com')
+  const prefix = '/SomeMedic/SomeMedic/main/'
+  assert(asset.pathname.startsWith(prefix+'docs/art/'))
+  const path=asset.pathname.slice(prefix.length)
+  assert.equal(asset.searchParams.get('v'),crc32(readFileSync(path)).toString(16),path)
 }
 for (const [,file] of read('docs/index.html').matchAll(/(?:src|srcset|href)="([^"]+)"/g))
   if (!/^(https:|#)/.test(file)) assert(existsSync('docs/'+file),file)

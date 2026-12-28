@@ -16,6 +16,8 @@ The profile uses self-contained images because GitHub sanitizes Markdown. The li
 * `cat.mjs` assembles Pulse and its buttons. `docs/lab.js` handles the interactive page. Progress is per browser, with no tracking or remote storage.
 * GitHub Pages serves `/docs` on `main`. The separate Vercel project serves only `clock/`. The clock image uses a server timestamp in UTC+3 with CSS steps for minute and hour rollovers. Image proxies can delay the initial timestamp.
 
+Rebuild after editing an illustration. Each README image URL includes a checksum to refresh cached scenes when the art changes.
+
 The Christmas edition stays active until the profile is updated. The clock routes `?theme=noel` and `?theme=noel-still` add the village. The default route keeps the plain clock. GitHub and Pages select separate static sources for reduced motion, including the mobile editor. The clock keeps time in every mode.
 
 The original night-shift illustrations are packed as textures in `tiles/`. The rotating Earth is a 3D rendering using [NASA Earth Observatory, Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). Lighting is artistic. The two Earth source files in `docs/art/` are also used directly on the interactive page.

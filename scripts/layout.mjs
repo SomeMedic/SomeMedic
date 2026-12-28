@@ -1,7 +1,14 @@
-import {writeFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
+import {crc32} from 'node:zlib'
 const host="https://somemedic.github.io/SomeMedic/";
 const clock='https://somemedic-pulse-clock.vercel.app/time.svg?theme=noel';
-const art=(src)=>src.startsWith('https://')?src:`docs/art/${src}.svg`;
+// GitHub's /raw/ redirect drops the query, so use the final image URL.
+function art(src){
+  if(src.startsWith('https://'))return src
+  const path='docs/art/'+src+'.svg'
+  const version=crc32(readFileSync('../'+path)).toString(16)
+  return 'https://raw.githubusercontent.com/SomeMedic/SomeMedic/main/'+path+'?v='+version
+}
 const reduce='(prefers-reduced-motion: reduce)'
 const mobile='(max-width: 660px)'
 const source=(media,src)=>`<source media="${media}" srcset="${art(src)}">`
