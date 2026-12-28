@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="153" height="149" viewBox="7 29 153 149" preserveAspectRatio="none">
-<title>Pulse, a black cat with a glowing green collar</title>
+<title>Pulse in a Santa hat and scarf</title>
 <style>
 svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .mono {font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
@@ -21,12 +21,14 @@ svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .caret{animation:cursor 1.1s step-end infinite}
 .blink{opacity:0;animation:blink 7s steps(2) infinite}
 
+@keyframes twinkle{0%,100%{opacity:.08}34%{opacity:.85}48%{opacity:.68}63%{opacity:.97}85%{opacity:.16}}
+@keyframes flurry{0%{transform:translate(0,0)}24%{transform:translate(-7px,25px)}62%{transform:translate(6px,62px)}100%{transform:translate(0,100px)}}
+@keyframes candle{0%,100%{opacity:.24}23%,71%{opacity:.64}37%,64%{opacity:.46}82%{opacity:.8}}
+
 @keyframes heart{0%,100%{transform:translateY(1px)}17%{transform:translateY(-1px)}28%{transform:translateY(0)}47%{transform:translateY(-4px)}80%{transform:translateY(0)}}
 @keyframes ear{0%,62%,69%,76%,100%{transform:translate(0)}64%,68%,72%{transform:translate(1px,2px)}}
 @keyframes tail{0%,100%{transform:rotate(0)}19%,65%{transform:rotate(5deg)}49%{transform:rotate(-4deg)}80%{transform:rotate(-7deg)}}
 .tail {transform-origin:34px 156px;animation:tail 6.3s steps(5) infinite}
-@keyframes purr{0%,100%{opacity:.07}50%{opacity:.3}}
-@keyframes echo{0%,20%,100%{opacity:0;transform:translate(0)}24%{opacity:.9}55%{opacity:0;transform:translate(7px,-14px)}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
 </style>
@@ -35,13 +37,13 @@ svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 <g clip-path="url(#ear)"><rect x="72" y="50" width="26" height="14" rx="0" fill="#090d15" /><use xlink:href="#cat" style="animation:ear 8.5s steps(2) infinite"/></g>
 <use xlink:href="#heart" style="animation:heart 2.72s steps(4) infinite"/>
 <rect x="92" y="80" width="31" height="10" rx="1" fill="#060812" class="blink"/>
-<circle cx="107" cy="117" r="10" fill="url(#mint)" style="animation:pulse 2.72s ease-in-out infinite"/>
+<image x="48" y="29" width="85" height="45"  preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAAAtCAYAAADfhCf2AAACnklEQVR42u3aO07DQBAG4NwBJKgpoAAhIVFQIUQBB+EOlFyHBs7ACTgCd6ChNlrERsMwu/Pc7DqxpWmyCbG//B6PE1arZVu2ZWO26/2TSVqLlhLy+eDsp6aHm2ot4BXEj+PTdXGQUuCdA81J9CBKkXcina0QdwoWpnOToFuLqwWFvVVbWw+Lr+StILXIs72QQcxagvLFKj+Pq6/b82JpkWcDi0ckDpKrGmKu6fHuT0mR098fPrW1dOaD0NTTng21VLOEhQM87pUWUCmqFxjDDoNL3RVZQT2o2haR28SQsB5QeHcFQXMbiYLlLnJwf4aApVAlmPiWtRdqCXZ2oPD1GLQX6jCwGlRqR6mU9kAdKq0YVZJOKqUjoA4BKwGt7Vjp1O+JmqrrRQuiStM5B9QuaZ0+36e315f1gVtAISoGhahbm9aESG7p8d/KyJo3L6HiL1h6oDaFXcMxqBlWC+pFpVLuHauolhaGitEkJYWVnvoQlXquB1TydWFoWi2gue6Prlz91FIRgNytdldUSVrTzrUEjfwFISytXlQurVGoFMLl4UUTVDdsa1QOK8H0qmZpbYmKU+pFyO8ZuYYrJK0JxQrKoUbgFUc97vHKGgTmwE2wCUULC0EpVEvqrECm1xjATWlNL9aAUimVQIoP1NGWRGUEV6cVgmVk/Fgppe7TeKRibtPdsBJQiDobuMbz+T9YWBARFtVHI9NY6/PWtUhUyd1kFZYD9YxmJYRan/esdUGlkL3zLpcsCoFqR/CArGtecMkoGftdrBLOgof7umbNCi6ZfJpsXBpLByMF4nq8dk0DLrlQN0OtfdLcdKEBii4OvAtoaSSjThkrHNXj08Qh7f94zQq+MVDNrCudKja58xrwLv90ofmku+1kg+knb98kEtyz1ZTUnwAAAABJRU5ErkJggg=="/><image x="75" y="101" width="52" height="39"  preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAnCAYAAABAOmveAAABTElEQVR42u3YMQoCMRAF0L2BlScQVFAbrfQCXkBkLa1svYIXsPQSHkS0tdTCOwi2kagjYTabCbtjcEIGPkRYwzyyDutmWcx16Q4VRK2nhYTs5ZGPlS3QX33QMX8HrytAzQZhL7xmB+G4QDjm91zNUSBXP2ygwroiiNqXys9AdZNAn6waHRqlLzITHcgMJ0hdN69s5wNyX1dPtUA+qQKimq4F4gbasl+0CwkGgsqbfRbMbTdR6rT8Rn/2QbE/hmjQud8j44W5762oYM9Uvhh9HcS2j27cdkIAWo1aSiTIlr8DUZjXgBm1SjHBQFynY6LwhNO3nrjTMUFlEXc6NlzQf68AUofZN1yY4AVNYhCOKBA+DRfs71+W+Px+xIC4J1sC/WoYRAdK41rKLUfBxA8F20lFNeVEgFwDQTwIRyQIEsWkw6gyYBSgLFWqVLiepo+1t7udN/EAAAAASUVORK5CYII="/>
 <defs>
 
 <radialGradient id="lamp"><stop stop-color="#ffebae" stop-opacity=".85"/><stop offset=".24" stop-color="#ffb34a" stop-opacity=".48"/><stop offset="1" stop-color="#f17b29" stop-opacity="0"/></radialGradient>
 <radialGradient id="mint"><stop stop-color="#83ffdb" stop-opacity=".85"/><stop offset=".3" stop-color="#38f8be" stop-opacity=".46"/><stop offset="1" stop-color="#29ffd8" stop-opacity="0"/></radialGradient>
 <radialGradient id="moon"><stop stop-color="#b2eeff" stop-opacity=".66"/><stop offset="1" stop-color="#468dff" stop-opacity="0"/></radialGradient>
-<filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.7"/></filter>
+<filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.7"/></filter><radialGradient id="amber"><stop stop-color="#fff6ac"/><stop offset=".23" stop-color="#ffcd66" stop-opacity=".59"/><stop offset="1" stop-color="#ff8024" stop-opacity="0"/></radialGradient>
 <clipPath id="ear"><rect x="72" y="50" width="26" height="12" rx="0" fill="white" /></clipPath>
 <clipPath id="hide-old-heart"><path d="M14 50H124V68H142V177H14Z"/></clipPath>
 <clipPath id="tail-space"><path d="M12 99H52V143H50V158H12Z"/></clipPath>

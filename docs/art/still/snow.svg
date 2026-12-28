@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="300" height="400" viewBox="0 0 300 400">
+<title>Snowfall</title>
+<style>
+svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono {font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+
+@keyframes twinkle{0%,100%{opacity:.08}34%{opacity:.85}48%{opacity:.68}63%{opacity:.97}85%{opacity:.16}}
+@keyframes flurry{0%{transform:translate(0,0)}24%{transform:translate(-7px,25px)}62%{transform:translate(6px,62px)}100%{transform:translate(0,100px)}}
+@keyframes candle{0%,100%{opacity:.24}23%,71%{opacity:.64}37%,64%{opacity:.46}82%{opacity:.8}}
+
+@media all{*{animation:none!important}.motion{display:none}}
+</style>
+<svg x="0" y="0" width="300" height="400" overflow="hidden"><g style="animation:flurry 9s steps(100) -4.00s infinite"><rect x="68" y="-46" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="68" y="54" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="68" y="154" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="68" y="254" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="68" y="354" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="120" y="-82" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="120" y="18" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="120" y="118" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="120" y="218" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="120" y="318" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="217" y="-92" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="217" y="8" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="217" y="108" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="217" y="208" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="217" y="308" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="111" y="-54" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="111" y="46" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="111" y="146" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="111" y="246" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="111" y="346" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="190" y="-62" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="190" y="38" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="190" y="138" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="190" y="238" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="190" y="338" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="39" y="-68" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="39" y="32" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="39" y="132" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="39" y="232" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="39" y="332" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="84" y="-79" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="84" y="21" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="84" y="121" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="84" y="221" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="84" y="321" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="56" y="-96" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="56" y="4" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="56" y="104" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="56" y="204" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/>
+<rect x="56" y="304" width="1" height="1" rx="0" fill="#bddaff" opacity="0.61"/></g>
+<g style="animation:flurry 6s steps(100) -4.57s infinite"><rect x="260" y="-48" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="260" y="52" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="260" y="152" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="260" y="252" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="260" y="352" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="170" y="-95" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="170" y="5" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="170" y="105" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="170" y="205" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="170" y="305" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="55" y="-58" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="55" y="42" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="55" y="142" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="55" y="242" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="55" y="342" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="239" y="-75" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="239" y="25" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="239" y="125" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="239" y="225" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="239" y="325" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="198" y="-55" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="198" y="45" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="198" y="145" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="198" y="245" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/>
+<rect x="198" y="345" width="1.5" height="1.5" rx="0" fill="#dcefff" opacity="0.84"/></g>
+<g style="animation:flurry 4s steps(100) -5.14s infinite"><rect x="110" y="-65" width="2.4" height="2.4" rx="0" fill="#fff" opacity="0.94"/>
+<rect x="110" y="35" width="2.4" height="2.4" rx="0" fill="#fff" opacity="0.94"/>
+<rect x="110" y="135" width="2.4" height="2.4" rx="0" fill="#fff" opacity="0.94"/>
+<rect x="110" y="235" width="2.4" height="2.4" rx="0" fill="#fff" opacity="0.94"/>
+<rect x="110" y="335" width="2.4" height="2.4" rx="0" fill="#fff" opacity="0.94"/>
+<path d="M233.5 -44h5m-2.5 -2.5v5" stroke="#eaffff" opacity=".93"/>
+<path d="M233.5 56h5m-2.5 -2.5v5" stroke="#eaffff" opacity=".93"/>
+<path d="M233.5 156h5m-2.5 -2.5v5" stroke="#eaffff" opacity=".93"/>
+<path d="M233.5 256h5m-2.5 -2.5v5" stroke="#eaffff" opacity=".93"/>
+<path d="M233.5 356h5m-2.5 -2.5v5" stroke="#eaffff" opacity=".93"/></g></svg>
+<defs>
+
+</defs>
+</svg>

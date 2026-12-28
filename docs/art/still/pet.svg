@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="145.4" height="56" viewBox="581.6 72 145.4 56" preserveAspectRatio="none">
+<title>Pet Pulse</title>
+<style>
+svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono {font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+
+@keyframes twinkle{0%,100%{opacity:.08}34%{opacity:.85}48%{opacity:.68}63%{opacity:.97}85%{opacity:.16}}
+@keyframes flurry{0%{transform:translate(0,0)}24%{transform:translate(-7px,25px)}62%{transform:translate(6px,62px)}100%{transform:translate(0,100px)}}
+@keyframes candle{0%,100%{opacity:.24}23%,71%{opacity:.64}37%,64%{opacity:.46}82%{opacity:.8}}
+
+@media all{*{animation:none!important}.motion{display:none}}
+</style>
+<g clip-path="url(#panel)">
+<rect x="579" y="0" width="151" height="183" rx="0" fill="#090d15" />
+<rect x="579" y="0" width="151" height="29" rx="0" fill="#1c2029" />
+
+<g transform="translate(594 81) scale(1)"><rect x="1" y="4" width="115" height="31" rx="9" fill="#411624" stroke="#ff827a" stroke-width="1.4"/><g transform="translate(0 0) scale(1)"><image x="0" y="0" width="117" height="37"  preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHUAAAAlCAYAAAB8iqZLAAAA3ElEQVR42u3RywnCQBhF4RRjBXaizViKa5tw6caFC4twLWIBgjDiIxCEMZOY4CR+By5JyD8P7ikKACPifLmGWMr/bdZW90g9f0z9pXRXN9P6QtvDKZryf+zin9ZW9/iU6uwQhX7TXfns9FKL5Trcsz9eQ/mekqbzqRma1K76IpXUNO6H9jn/7+gLAICREuaz8Mhm9czru3b+LZokFb3KjEh9lxWTSS6pyEFq02iWVPQqtaNollTkLFeTpCJnuZojFb9gN5mGlGiKVOQsVzOkIme5miAVAAAAAAAMnBvmlwAPxXFP5AAAAABJRU5ErkJggg=="/><g class="motion" style="animation:twinkle 2.4s ease-in-out -0.00s infinite"><circle cx="20.5" cy="14.5" r="10" fill="url(#amber)" /><path d="M17 14h7m-3.5 -3.5v7" stroke="#fffbc0" stroke-width=".9"/></g></g><text x="72" y="24.6" font-size="15.7" fill="#fff5db" text-anchor="middle" font-weight="600" class="mono">Pet</text><circle cx="104" cy="19" r="4" fill="url(#amber)" style="animation:twinkle 3.1s ease-in-out infinite"/></g>
+</g><rect x="0.55" y="0.55" width="725.9" height="181.9" rx="11.6" fill="none" stroke="#484f5b" stroke-width="1.1"/>
+<defs>
+<clipPath id="panel"><rect x="0" y="0" width="727" height="183" rx="12" fill="white" /></clipPath><radialGradient id="amber"><stop stop-color="#fff6ac"/><stop offset=".23" stop-color="#ffcd66" stop-opacity=".59"/><stop offset="1" stop-color="#ff8024" stop-opacity="0"/></radialGradient>
+</defs>
+</svg>

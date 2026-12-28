@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="117" height="37" viewBox="0 0 117 37">
+<title>Play</title>
+<style>
+svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono {font-family:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+
+@keyframes twinkle{0%,100%{opacity:.08}34%{opacity:.85}48%{opacity:.68}63%{opacity:.97}85%{opacity:.16}}
+@keyframes flurry{0%{transform:translate(0,0)}24%{transform:translate(-7px,25px)}62%{transform:translate(6px,62px)}100%{transform:translate(0,100px)}}
+@keyframes candle{0%,100%{opacity:.24}23%,71%{opacity:.64}37%,64%{opacity:.46}82%{opacity:.8}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<rect x="1" y="4" width="115" height="31" rx="9" fill="#38241b" stroke="#ffcb76" stroke-width="1.4"/><g transform="translate(0 0) scale(1)"><image x="0" y="0" width="117" height="37"  preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHUAAAAlCAYAAAB8iqZLAAABlUlEQVR42u2XMUoDQRSGcwNLDyCkEKystLe3tbTKCcRb2KmHSO8FLATFxgtoG8QqIAiBkbfwh0eSSWbXKPPW74efWfa92V3+j9mdHQwQQj3Sx9cs5ax6l7n+GqX371N+Jdlt6un8QPev71mrnnvwdXP9NdbZ90YE+pPsNG71oS5v75L5aTJLOi5x2/5SR4O6rbyACtQy2U1/s/+/i7zQ32h0uJfS43njTb3qszkkV7EM0tvNceMcXJ33fSRXsQRq0QI5PhuurJNcAKgGz5ym4yWodk51oAaBarDsOyl7yIs1gSW5yjdKAucBXu0OG3uYfiS5AGD9KrXXrqBqg+R7SCyIHvYP5kAN3PTkqLF+eawm0KQVAKbZAJZCBWwQqP5XJgcVsIGA+u9lA/F6NIeaPp+X6kANANW/gv0qNQu6evxKPd1h01Q91BIDtXIZlK5AgVox1PRy0QmqzQNqpVA9JAO3alTdj6zUIGDbGKCVQ20LVnNIrwdg7RcHoAHB5uD6OmkFBZszKfUAMikghBBCCCGEENqgb3+x2iw4DK6rAAAAAElFTkSuQmCC"/><g class="motion" style="animation:twinkle 2.4s ease-in-out -0.00s infinite"><circle cx="22.5" cy="18.5" r="7" fill="url(#amber)" /></g></g><text x="72" y="24.6" font-size="15.7" fill="#fff5db" text-anchor="middle" font-weight="600" class="mono">Play</text><circle cx="104" cy="19" r="4" fill="url(#amber)" style="animation:twinkle 3.1s ease-in-out infinite"/>
+<defs>
+<radialGradient id="amber"><stop stop-color="#fff6ac"/><stop offset=".23" stop-color="#ffcd66" stop-opacity=".59"/><stop offset="1" stop-color="#ff8024" stop-opacity="0"/></radialGradient>
+</defs>
+</svg>

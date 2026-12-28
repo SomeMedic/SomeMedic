@@ -5,14 +5,16 @@ const filenames = [
   'profile.json · SomeMedic. Developer tools and AI. Editor JDE on macOS. Pet Pulse.',
   'projects.md · JDE, a native IDE for macOS. Digital Expert, search PDFs with citations.',
   'stack.toml · Rust and GPUI for desktop. TypeScript and Python for services.',
-  'pulse.svg · Pulse, the cat watching the build.'
+  'pulse.svg · Pulse, the cat watching the snow.'
 ]
 const files = [...document.querySelectorAll('[data-file]')]
 
 function selectFile(index) {
   files.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === index)))
-  byId('source').src = `art/tab-${index}.svg`
-  byId('source').alt = filenames[index]
+  const img = byId('source')
+  img.previousElementSibling.srcset = `art/still/tab-${index}.svg`
+  img.src = `art/tab-${index}.svg`
+  img.alt = filenames[index]
 }
 files.forEach((btn, index) => {
   btn.addEventListener('click', () => selectFile(index))
@@ -36,9 +38,9 @@ tick()
 setInterval(tick, 1000)
 
 const actions = {
-  feed: { noun:'meal', text:['Bowl licked clean','Snack approved','Purring over dinner'], motion:[0,4,0,5,0,3,0] },
-  pet:  { noun:'pet',  text:['Purring softly','Slow blink for you','Leaning into your hand'], motion:[0,-2,-3,-2,-3,0] },
-  play: { noun:'game', text:['Caught the bug!','Chasing the cursor','One more round?'], motion:[0,3,-12,-18,-12,2,-5,0] }
+  feed: { noun:'meal', text:['A holiday feast!','One more treat?','Purring by the tree'], motion:[0,4,0,5,0,3,0] },
+  pet:  { noun:'pet',  text:['Purring under the lights','Cozy in my scarf','Warm paws, slow blink'], motion:[0,-2,-3,-2,-3,0] },
+  play: { noun:'game', text:['Caught a snowflake!','Chasing the ribbon','One more sleigh ride?'], motion:[0,3,-12,-18,-12,2,-5,0] }
 }
 const key = 'somemedic.pulse.v1'
 const buttons = [...document.querySelectorAll('[data-action]')]
@@ -95,7 +97,7 @@ function interact(action) {
   clearTimeout(timer)
   timer = setTimeout(() => {
     buttons.forEach(b => b.classList.remove('active'))
-    byId('message').textContent = 'Watching the build'
+    byId('message').textContent = 'Watching the snow'
   }, 5500)
 }
 buttons.forEach(b => b.addEventListener('click', () => interact(b.dataset.action)))
