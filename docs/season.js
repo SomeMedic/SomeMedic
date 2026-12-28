@@ -1,14 +1,43 @@
-// Shared by the clock, the README images and the interactive lab.
-// Use the profile's UTC+3 calendar regardless of the visitor's time zone.
+// The profile, clock, interactive lab and gallery all share this UTC+3 calendar.
+// The four seasons fill the days between special editions. Dates are inclusive.
+const editions = [
+  ['valentine', 'Valentine’s Day', 212, 215, '#ff9cbe', '#e85a91', '#fff0df', 'Two hearts', 'Pulse with a white cat', 'Two hearts in orbit'],
+  ['space', 'Cosmonautics Day', 408, 415, '#91e7ff', '#9e7cff', '#ecfbff', 'In zero gravity', 'Pulse in a space suit', 'Satellites over Earth'],
+  ['birthday', 'GitHub anniversary', 711, 713, '#ffd081', '#ff79b2', '#fff7de', 'Birthday wishes', 'Pulse in a party hat', 'Fireworks over Earth'],
+  ['cats', 'International Cat Day', 805, 810, '#ffc68c', '#fe8557', '#fff3d5', 'Keyboard takeover', 'Pulse and the cats', 'A ball of yarn in space'],
+  ['code', 'Programmer’s Day', 910, 915, '#6affdd', '#e15cff', '#ecfff8', 'Build passed', 'Pulse in pixel shades', 'A luminous wireframe Earth'],
+  ['heart', 'World Heart Day', 927, 930, '#ff8f9e', '#5adedb', '#f4fbff', 'Steady rhythm', 'Pulse in a white coat', 'Earth linked by a heartbeat'],
+  ['halloween', 'Halloween', 1015, 1031, '#ffad61', '#ac6aff', '#fff2d6', 'Chasing ghosts', 'Pulse in a witch hat', 'A witch flying across the globe'],
+  ['noel', 'Christmas & New Year', 1201, 130, '#ffcf83', '#cc3745', '#fff7e5', 'Watching the snow', 'Pulse in a Santa hat and scarf', 'A sleigh over the Earth at night'],
+  ['winter', 'Winter', 1201, 229, '#a8e4ff', '#67aacb', '#edf8ff', 'Frosty whiskers', 'Pulse on a winter night', 'Earth in the snow'],
+  ['spring', 'Spring', 301, 531, '#ffb8d0', '#8ce8b8', '#fff4ef', 'Petal patrol', 'Pulse in the blossoms', 'Spring blossoms around Earth'],
+  ['summer', 'Summer', 601, 831, '#fce375', '#68e9aa', '#fffad8', 'Finding fireflies', 'Pulse on a summer evening', 'Earth lit by fireflies'],
+  ['autumn', 'Autumn', 901, 1130, '#ffbb6d', '#d86544', '#fff1d6', 'Chasing leaves', 'Pulse among autumn leaves', 'Autumn leaves around Earth']
+].map(([id, title, start, end, accent, secondary, ink, status, cat, earth], i) =>
+  ({id, title, start, end, accent, secondary, ink, status, cat, earth, season:i >= 8}))
+
+const byTheme = Object.fromEntries(editions.map(item => [item.id, item]))
+const offset = 3 * 3600000
+
 function profileTime(ms) {
-  const offset = 3 * 60 * 60 * 1000
   const local = new Date(ms + offset)
   const year = local.getUTCFullYear()
-  const end = Date.UTC(year, 0, 31) - offset
-  const start = Date.UTC(year, 11, 1) - offset
-  const winter = ms < end || ms >= start
-  const next = ms < end ? end : ms < start ? start : Date.UTC(year + 1, 0, 31) - offset
-  return { local, winter, next }
+  const date = (local.getUTCMonth()+1)*100 + local.getUTCDate()
+  const theme = editions.find(({start, end}) =>
+    start <= end ? date >= start && date <= end : date >= start || date <= end)
+  // Recheck as soon as the current edition ends or the next holiday starts.
+  const boundary = (y, md, days=0) => Date.UTC(y, Math.floor(md/100)-1, md%100+days) - offset
+  const endYear = year + Number(theme.end < date)
+  let next = boundary(endYear, theme.end === 229 ? 301 : theme.end, theme.end === 229 ? 0 : 1)
+  if (theme.season) {
+    for (const other of editions) {
+      if (!other.season && other.start > date) next = Math.min(next, boundary(year, other.start))
+    }
+  }
+  return { local, theme, next }
 }
 
+profileTime.editions = editions
+profileTime.lookup = key => typeof key === 'string' && Object.hasOwn(byTheme, key) ? byTheme[key] : null
+profileTime.anniversary = local => local.getUTCFullYear() - 2023
 if (typeof module !== 'undefined') module.exports = profileTime

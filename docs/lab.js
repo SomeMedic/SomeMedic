@@ -1,9 +1,10 @@
 'use strict'
 
 const byId = id => document.getElementById(id)
-let winter
-const artPath = () => winter ? 'art/' : 'art/night/'
-const statusText = () => winter ? 'Watching the snow' : 'Watching the build'
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const pinned = profileTime.lookup(new URLSearchParams(location.search).get('theme'))
+let active
+const statusText = () => active.status
 const filenames = [
   'profile.json · SomeMedic. Developer tools and AI. Editor JDE on macOS. Pet Pulse.',
   'projects.md · JDE, a native IDE for macOS. Digital Expert, search PDFs with citations.',
@@ -12,11 +13,21 @@ const filenames = [
 ]
 const files = [...document.querySelectorAll('[data-file]')]
 
-function showArt(img, name) {
-  const folder = artPath()
-  img.previousElementSibling.srcset = folder + 'still/' + name
-  img.src = folder + name
+function art(name, still = false) {
+  if (active.id === 'noel') return 'art/' + (still ? 'still/' : '') + name
+  return 'https://somemedic-pulse-clock.vercel.app/art/' + (still ? 'still-' : '') + name + '?theme=' + active.id
 }
+function showArt(img, name) {
+  img.previousElementSibling.srcset = art(name, true)
+  img.src = art(name)
+}
+function updateDecor() {
+  for (const name of ['orbit','holly','snow','mantel','garland']) {
+    const url = art(name + '.svg', calm.matches)
+    document.documentElement.style.setProperty('--' + name, 'url("' + new URL(url, document.baseURI).href + '")')
+  }
+}
+calm.addEventListener('change',updateDecor)
 
 function selectFile(index) {
   files.forEach((btn, i) => btn.setAttribute('aria-pressed', String(i === index)))
@@ -36,24 +47,35 @@ files.forEach((btn, index) => {
   })
 })
 
-function changeSeason(holiday) {
-  winter = holiday
-  document.documentElement.classList.toggle('noel', winter)
-  document.title = winter ? 'SomeMedic · Christmas at the lab' : 'SomeMedic · The night shift'
+function changeSeason(theme) {
+  active = theme
+  const root = document.documentElement
+  root.classList.toggle('noel', theme.id === 'noel')
+  root.dataset.theme = theme.id
+  root.style.setProperty('--link', theme.accent)
+  root.style.setProperty('--mint', theme.id === 'noel' ? '#93f6cb' : theme.accent)
+  root.style.setProperty('--ink', theme.ink)
+  updateDecor()
+  root.classList.add('decorated')
+  document.title = 'SomeMedic · ' + theme.title
   byId('message').textContent = statusText()
-  byId('sprite').alt = winter ? 'Pulse in a Santa hat and scarf' : 'Pulse, a black cat with a mint collar'
-  document.querySelector('#earth img').alt = winter
-    ? 'A sleigh flying over a rotating Earth at night' : 'Rotating Earth with city lights at night'
-  for (const img of document.querySelectorAll('picture img[src$=".svg"]')) {
-    const name = img.getAttribute('src').split('/').pop()
-    if (img.getAttribute('src') !== artPath() + name) showArt(img, name)
+  byId('sprite').alt = theme.cat
+  document.querySelector('#earth img').alt = theme.earth
+  if (pinned) {
+    byId('preview').hidden = false
+    byId('preview').querySelector('span').textContent = theme.title + ' preview'
+  }
+  for (const img of document.querySelectorAll('picture img')) {
+    const name = new URL(img.src).pathname.split('/').pop()
+    if (name.endsWith('.svg')) showArt(img, name)
   }
 }
 
 function tick() {
   const instant = new Date()
   const time = profileTime(instant.getTime())
-  if (winter !== time.winter) changeSeason(time.winter)
+  const theme = pinned || time.theme
+  if (active !== theme) changeSeason(theme)
   const local = time.local
   byId('local').dateTime = instant.toISOString()
   byId('local').textContent = local.toISOString().slice(11,19) + ' · UTC+3'
@@ -63,6 +85,19 @@ setInterval(tick, 1000)
 window.addEventListener('pageshow', tick)
 document.addEventListener('visibilitychange', tick)
 
+const replies = {
+  valentine: ['A treat for two', 'Two hearts, one purr', 'Caught a paper heart!'],
+  space: ['Space snacks!', 'Zero-gravity purr', 'One small leap for cats'],
+  birthday: ['A birthday treat!', 'Make a wish', 'Popping balloons!'],
+  cats: ['Enough for everyone!', 'A chorus of purrs', 'The yarn got away!'],
+  code: ['Snacks compiled', 'Purr test passed', 'Found a bug!'],
+  heart: ['A healthy snack', 'Purring in sync', 'Cardio time!'],
+  halloween: ['Trick or treat!', 'Purring at the moon', 'Boo! Caught a ghost!'],
+  winter: ['A warm bowl', 'Toasty paws', 'Snowball fight!'],
+  spring: ['Picnic time', 'Petals on my nose', 'Caught a blossom!'],
+  summer: ['Cool and crunchy', 'A sunny stretch', 'Chasing fireflies'],
+  autumn: ['A pumpkin snack', 'Cozy sweater weather', 'Into the leaf pile!']
+}
 const actions = {
   feed: { noun:'meal', text:['Bowl licked clean','Snack approved','Purring over dinner'], noel:['A holiday feast!','One more treat?','Purring by the tree'], motion:[0,4,0,5,0,3,0] },
   pet:  { noun:'pet',  text:['Purring softly','Slow blink for you','Leaning into your hand'], noel:['Purring under the lights','Cozy in my scarf','Warm paws, slow blink'], motion:[0,-2,-3,-2,-3,0] },
@@ -70,7 +105,6 @@ const actions = {
 }
 const key = 'somemedic.pulse.v1'
 const buttons = [...document.querySelectorAll('[data-action]')]
-const calm = matchMedia('(prefers-reduced-motion: reduce)')
 let counts = {feed:0, pet:0, play:0}
 let timer
 function read() {
@@ -105,7 +139,8 @@ function interact(action) {
   try { localStorage.setItem(key, JSON.stringify(counts)) }
   catch { byId('storage').textContent = 'This visit only' }
   const levelUp = showStats() === 0
-  const messages = winter ? event.noel : event.text
+  const messages = active.id === 'noel' ? event.noel :
+    [replies[active.id][Object.keys(actions).indexOf(action)], ...event.text]
   byId('message').textContent = levelUp ? 'Level up!' : messages[count % messages.length]
   buttons.forEach(b => b.classList.toggle('active',b.dataset.action === action))
   if (!calm.matches) {
@@ -135,7 +170,7 @@ read()
 showStats()
 const requested = new URLSearchParams(location.search).get('act')
 if (Object.hasOwn(actions,requested)) {
-  history.replaceState(null,'',location.pathname + '#pulse')
+  history.replaceState(null,'',location.pathname + (pinned ? '?theme=' + pinned.id : '') + '#pulse')
   window.addEventListener('load', () => {
     byId('pulse').scrollIntoView({block:'center'})
     interact(requested)

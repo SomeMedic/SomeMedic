@@ -3,6 +3,8 @@ import { crc32 } from 'node:zlib'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import clock from '../clock/api/time.js'
+import profileTime from '../clock/season.js'
+import { artFile } from './package-clock.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = name => readFileSync(name, 'utf8')
@@ -15,9 +17,9 @@ for (const [,src] of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
     continue
   }
   assert.match(asset.pathname, /^\/art\/[a-z0-9-]+\.svg$/)
-  const file = asset.pathname.slice(5).replace(/^still-/, 'still/')
-  const normal = crc32(readFileSync('docs/art/night/'+file))
-  assert.equal(asset.searchParams.get('v'),crc32(readFileSync('docs/art/'+file),normal).toString(16),file)
+  const key = asset.pathname.slice(5,-4)
+  const revision = profileTime.editions.reduce((sum,t)=>crc32(readFileSync(artFile(t.id,key)),sum),0)
+  assert.equal(asset.searchParams.get('v'),revision.toString(16),key)
 }
 for (const [,file] of read('docs/index.html').matchAll(/(?:src|srcset|href)="([^"]+)"/g))
   if (!/^(https:|#)/.test(file)) assert(existsSync('docs/'+file.split('?')[0]),file)
@@ -27,13 +29,15 @@ for (const key of ['feed','pet','play']) {
   assert.equal(readme.split('?act='+key+'#pulse').length,2)
   assert(read('docs/index.html').includes('data-action="'+key+'"'))
 }
-for(const file of readdirSync('docs/art',{recursive:true}).filter(f=>f.endsWith('.svg'))) {
-  const svg=read('docs/art/'+file)
-  assert(!/<script|<foreignObject|href="https?:/.test(svg),file)
-  const still=/(^|\/)still\//.test(file)||file.endsWith('desk-still.svg')
-  assert(svg.includes(still ? '@media all' : 'prefers-reduced-motion'),file)
-  if(still) assert(!svg.includes('image/avif'),file)
-  for(const [,id] of svg.matchAll(/(?:xlink:href="|url\()#([-a-z0-9]+)/gi)) assert(svg.includes('id="'+id+'"'),id)
+for (const folder of ['docs/art','.build']) {
+  for (const file of readdirSync(folder,{recursive:true}).filter(f=>f.endsWith('.svg'))) {
+    const svg=read(folder+'/'+file)
+    assert(!/<script|<foreignObject|href="https?:/.test(svg),file)
+    const still=/(^|\/)still\//.test(file)||file.endsWith('desk-still.svg')
+    assert(svg.includes(still ? '@media all' : 'prefers-reduced-motion'),file)
+    if(still) assert(!svg.includes('image/avif'),file)
+    for(const [,id] of svg.matchAll(/(?:xlink:href="|url\()#([-a-z0-9]+)/gi)) assert(svg.includes('id="'+id+'"'),id)
+  }
 }
 assert.equal((readme.match(/<img /g)||[]).length,11)
 assert.equal((readme.match(/<source /g)||[]).length,25)

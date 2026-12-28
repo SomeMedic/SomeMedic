@@ -1,6 +1,7 @@
 {
   "functions": {
-    "api/scene.js": { "includeFiles": "scenes/**/*.svg" }
+    "api/scene.js": { "includeFiles": "scenes/*" },
+    "api/time.js": { "includeFiles": "trim.json" }
   },
   "rewrites": [
     { "source": "/art/:name.svg", "destination": "/api/scene?name=:name" },

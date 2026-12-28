@@ -1,6 +1,21 @@
-# The night shift and Christmas at the lab
+# A year in the lab
 
-The Christmas edition starts on December 1 at 00:00 UTC+3 and the regular night shift returns on January 31 at 00:00 UTC+3 each year. The same calendar in `clock/season.js` drives the profile clock, the illustrations and the interactive lab. No scheduled job or annual commit is needed.
+The profile follows the calendar in `clock/season.js`. The illustrations, clock, gallery and interactive lab all use UTC+3. Each holiday takes priority over the current season. The dates below include both endpoints.
+
+| Celebration | Dates |
+| --- | --- |
+| Valentine’s Day | February 12–15 |
+| Cosmonautics Day | April 8–15 |
+| GitHub anniversary | July 11–13 |
+| International Cat Day | August 5–10 |
+| Programmer’s Day | September 10–15 |
+| World Heart Day | September 27–30 |
+| Halloween | October 15–31 |
+| Christmas and New Year | December 1 – January 30 |
+
+The winter room returns on January 31. Spring starts March 1, summer starts June 1 and autumn starts September 1. The anniversary candle and release number use the year of the account’s creation, 2023. The annual cycle needs no scheduled jobs or commits.
+
+## Building and testing
 
 Run these commands from the repository root with Node 22.15 or newer.
 
@@ -9,21 +24,19 @@ node scripts/build.mjs
 node scripts/check.mjs
 ```
 
-The profile uses self-contained images because GitHub sanitizes Markdown. The links in `layout.mjs` open the matching action on [GitHub Pages](https://somemedic.github.io/SomeMedic/). Three image rows let the actions work separately. Keep each pair of image tags adjacent, with no whitespace between them.
+The build writes the Christmas illustrations to `docs/art/`, the original lab fallback to `docs/art/night/` and the other eleven editions to the ignored `.build/` directory. It copies the calendar to GitHub Pages, generates the README and reuses the same HTML in the [gallery](https://somemedic.github.io/SomeMedic/themes/). The tests check every calendar day from 2026 to 2036, the live and forced SVGs, clock rollover, resources and links.
 
-* `pixel.mjs` and `holiday.mjs` draw transparent PNG layers with Node's built-in zlib. A seeded generator places needles and snowflakes consistently across image seams. SVG handles moving layers, flurries and glints.
-* `decor.mjs` draws the Christmas tree, costumes and project decorations. `orbit.mjs` adds the sleigh and the snow globe. `stockings.mjs` draws the mantel and action icons.
-* `room.mjs` controls the lab, the screens and the two project scenes.
-* `frame.mjs` controls the editor, mobile layout, reduced motion fallback and the Earth animation. The editor switches files every eight seconds.
-* `cat.mjs` assembles Pulse and its buttons. `docs/lab.js` handles the interactive page. Progress is per browser, with no tracking or remote storage.
-* GitHub Pages serves `/docs` on `main`. The build copies the calendar to `docs/season.js`. The page checks the date on each tick, on return to the tab and when restoring from browser history. The selected file and saved Pulse progress survive the change.
-* Vercel serves the README images at `/art/<name>.svg` from two bundled sets. Its cache expires before the next boundary. The image proxy receives a revalidation request. A previously opened GitHub tab may need a reload after midnight.
-* The clock uses server time in UTC+3 and CSS steps for minute and hour rollovers. The profile requests `?theme=auto` or `?theme=auto-still`. The plain clock and the fixed `noel` and `noel-still` variants still work.
+* `room.mjs` draws the lab and project cards. `editions.mjs` composes the extra artwork from `nature.mjs`, `festival.mjs` and `arcade.mjs`.
+* `frame.mjs` handles the editor, the rotating Earth, phone layouts and reduced motion. `sky.mjs` adds editor details, orbital illustrations and decorations beside the clock.
+* `cat.mjs` and `wardrobe.mjs` draw Pulse, the action buttons, themed costumes and the ECG. Keep the two picture links in each row adjacent so the separate controls line up.
+* `decor.mjs`, `holiday.mjs`, `stockings.mjs` and `orbit.mjs` supply the Christmas tree, village, sleigh, stockings and lights. Seeded textures line up across image seams.
+* `docs/lab.js` preserves the selected file and Pulse progress through a change of theme. Interactions are saved in the visitor’s browser. A preview URL such as `?theme=space#pulse` pins just that page. Leaving out the parameter restores the automatic calendar.
+* The gallery uses screenshots of the hero at 727 × 300 under `docs/themes/thumbs/`. After an art change, refresh the affected thumbnails. The anniversary tile loads a live still so its candle count stays current.
 
-## Publishing changes
+## Publishing
 
-The build produces Christmas illustrations under `docs/art/` and the regular set under `docs/art/night/`, including small and reduced-motion variants. The version on each image URL covers both drawings. The tests check the packaged files against both sets and exercise both cutoffs for eleven seasons.
+Run `node scripts/package-clock.mjs` after building and testing. It prints the path of a clean staging directory. The package shares textures across themes, compresses each drawing set and restores the self-contained images for GitHub on demand. Deploy this directory to the existing `somemedic-pulse-clock` project on Vercel. Verify the production URLs before pushing the README and Pages files to `main`. GitHub Pages serves `/docs`.
 
-After editing artwork or calendar logic, build and test, then run `node scripts/package-clock.mjs`. This prints the path of a clean staging directory containing the widget and the 68 public README images. Deploy that directory to the existing `somemedic-pulse-clock` project on Vercel. Verify the production URLs before pushing the README and Pages files. The clock directory alone lacks the two sets of illustrations.
+The README requests `/art/<name>.svg` with a revision covering every edition and `/time.svg?theme=auto` or `auto-still`. The image cache expires before each change. A previously opened GitHub tab may need a reload. Each clock starts from server time and advances with CSS steps. The original plain clock and fixed Christmas URLs still work.
 
-The original night-shift illustrations are packed as textures in `tiles/`. The rotating Earth is a 3D rendering using [NASA Earth Observatory, Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). Lighting is artistic. The two Earth source files in `docs/art/` are also used directly on the interactive page.
+The original lab textures are in `scripts/tiles/`. The rotating Earth is a 3D rendering using [NASA Earth Observatory, Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). Lighting is artistic.

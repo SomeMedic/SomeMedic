@@ -76,20 +76,27 @@ function winterVillage() {
 }
 
 const village = winterVillage()
+let trims
+function trim(id) {
+  trims ??= JSON.parse(require('node:fs').readFileSync(require('node:path').join(process.cwd(), 'trim.json'), 'utf8'))
+  return trims[id]
+}
 
 function renderClock(ms, theme) {
-  const { local: d, winter } = profileTime(ms)
-  const auto = theme === 'auto' || theme === 'auto-still'
-  const holiday = auto ? winter : theme === 'noel' || theme === 'noel-still'
-  const still = theme === 'noel-still' || theme === 'auto-still'
-  const scene = still ? village.replace('@media(prefers-reduced-motion:reduce)', '@media all') : village
+  const { local: d, theme: automatic } = profileTime(ms)
+  const key = typeof theme === 'string' ? theme.replace(/-still$/, '') : ''
+  const edition = key === 'auto' ? automatic : profileTime.lookup(key)
+  const holiday = edition?.id === 'noel'
+  const still = theme !== key
+  const raw = holiday ? village : edition ? trim(edition.id) : ''
+  const scene = still ? raw.replaceAll('@media(prefers-reduced-motion:reduce)', '@media all') : raw
   const h = d.getUTCHours()
   const m = d.getUTCMinutes()
   const seconds = d.getUTCSeconds() + d.getUTCMilliseconds() / 1000
   return `<svg xmlns="http://www.w3.org/2000/svg" width="727" height="27" viewBox="0 0 727 27" role="img">
   <title>${two(h)}:${two(m)} · UTC+3</title>
   <style>
-    text {fill:${holiday ? '#ffe9c4' : '#f5f6fb'};font:500 14.5px "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+    text {fill:${holiday ? '#ffe9c4' : edition?.ink || '#f5f6fb'};font:500 14.5px "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
     .hours {animation:hours 86400s steps(24,end) -${m*60+seconds}s infinite}
     .minutes {animation:minutes 3600s steps(60,end) -${seconds}s infinite}
     @keyframes hours {to {transform:translateY(-624px)}}
@@ -101,12 +108,12 @@ function renderClock(ms, theme) {
     <rect x="479.55" y="-250" width="246.9" height="276.45" rx="11.6" fill="#02050a"/>
   </g>
   <path d="M1.1 -2H145V25.9H12A10.9 10.9 0 0 1 1.1 15Z" fill="#151922"/>
-  <path d="M145 -2V25.9" stroke="#2c313b"/>${holiday ? scene : ''}
+  <path d="M145 -2V25.9" stroke="#2c313b"/>${scene}
   <g clip-path="url(#dial)">
     ${reel('hours',550.5,24,h)}
     <text x="568" y="15">:</text>
     ${reel('minutes',576.7,60,m)}
-    <text x="${holiday ? 600 : 603}" y="15">· UTC+3</text>
+    <text x="${edition ? 600 : 603}" y="15">· UTC+3</text>
   </g>
 </svg>`
 }

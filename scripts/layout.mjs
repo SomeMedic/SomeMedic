@@ -1,13 +1,16 @@
 import {readFileSync,writeFileSync} from "node:fs";
 import {crc32} from 'node:zlib'
+import profileTime from '../clock/season.js'
+import { artFile } from './package-clock.mjs'
 const host="https://somemedic.github.io/SomeMedic/";
 const service='https://somemedic-pulse-clock.vercel.app'
 const clock=service+'/time.svg?theme=auto'
-// Change each URL only when one of the two drawings changes.
+// Invalidate GitHub's proxy after a change to any edition of a drawing.
 function art(src) {
   if (src.startsWith('https://')) return src
-  const revision = crc32(readFileSync('../docs/art/'+src+'.svg'),
-    crc32(readFileSync('../docs/art/night/'+src+'.svg'))).toString(16)
+  const key = src.replace('/','-')
+  const revision = profileTime.editions.reduce((sum, t) =>
+    crc32(readFileSync(artFile(t.id,key)),sum), 0).toString(16)
   return service+'/art/'+src.replace('/','-')+'.svg?v='+revision
 }
 const reduce='(prefers-reduced-motion: reduce)'
@@ -30,5 +33,8 @@ const cat=['Feed','Pet','Play'].map((s,i)=>
   link(host+'?act='+s.toLowerCase()+'#pulse',actionImg(s.toLowerCase(),s+' Pulse',20),s+' Pulse')
 ).join('<br>');
 const projects=link('https://github.com/SomeMedic/JDE',img('ide','JDE — Native IDE for macOS.',50),"JDE")+link('https://github.com/SomeMedic/nic-msi-expert-test',img('expert','Digital Expert — Search PDFs with citations.',50),"Digital Expert");
-const md=[lab,desk,cat,projects].map(row).join("\n\n")+'\n';
-writeFileSync('../README.md',md);
+const blocks = [lab,desk,cat,projects].map(row).join("\n\n")
+const gallery = row(link(host+'themes/', 'Explore all 12 themes →'))
+writeFileSync('../README.md', blocks+'\n\n'+gallery+'\n')
+// The gallery uses the same markup, image versions, links and responsive sources.
+writeFileSync('../docs/themes/profile.js','const profileMarkup = '+JSON.stringify(blocks)+'\n')

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="A living pixel art calendar by SomeMedic. Explore four seasons and eight animated celebrations with Pulse.">
+  <title>SomeMedic · A year in the lab</title>
+  <link rel="icon" type="image/png" href="../art/heart.png">
+  <link rel="stylesheet" href="themes.css">
+  <script src="../season.js?v=12" defer></script>
+  <script src="profile.js" defer></script>
+  <script src="themes.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="https://github.com/SomeMedic"><img src="../art/heart.png" width="22" height="22" alt="">SomeMedic</a>
+  <a href="../#pulse">Meet Pulse <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main>
+  <section id="collection">
+    <div class="intro">
+      <h1>A year in the lab</h1>
+      <p>Eight celebrations, four seasons and one very busy cat.</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="Filter scenes">
+      <button aria-pressed="true" data-filter="all">All <span>12</span></button>
+      <button aria-pressed="false" data-filter="holidays">Holidays <span>8</span></button>
+      <button aria-pressed="false" data-filter="seasons">Seasons <span>4</span></button>
+    </div>
+    <div class="grid"></div>
+    <noscript>JavaScript is needed to explore the animated scenes. <a href="https://github.com/SomeMedic">See the live profile on GitHub.</a></noscript>
+  </section>
+  <section id="detail" hidden>
+    <div class="switch">
+      <a href="#" class="back"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg> All themes</a>
+      <div class="paging"><a id="prev" aria-label="Previous theme" href="#">←</a><span id="counter"></span><a id="next" aria-label="Next theme" href="#">→</a></div>
+    </div>
+    <div class="heading"><h1 id="title" tabindex="-1"></h1><div id="dates"></div></div>
+    <article aria-label="Animated GitHub profile"></article>
+    <a id="play" class="button" href="../">Open the interactive lab ↗</a>
+  </section>
+  <footer><a href="https://github.com/SomeMedic">← Back to GitHub</a><span>UTC+3</span></footer>
+</main>
+</body>
+</html>

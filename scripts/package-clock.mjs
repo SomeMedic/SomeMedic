@@ -1,29 +1,48 @@
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import profileTime from '../clock/season.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+export const artDir = id => join(root, id === 'noel' ? 'docs/art' : '.build/'+id)
+export const artFile = (id, key) => join(artDir(id), key.replace(/^still-/,'still/')+'.svg')
 
-// Only ship the public illustrations referenced in the README. Both sets
-// stay with the clock so a page view needs no upstream fetch or GitHub token.
+// Desktop, phone and static versions share the same textures. Store just one
+// copy per deployment, then reassemble the self-contained SVG for GitHub.
 export function packageClock() {
   const dir = mkdtempSync(join(tmpdir(), 'somemedic-clock-'))
   mkdirSync(join(dir, 'api'))
-  for (const name of ['api/scene.js', 'api/time.js', 'season.js', 'vercel.json']) {
+  mkdirSync(join(dir, 'scenes'))
+  for (const name of ['api/scene.js','api/time.js','season.js','vercel.json']) {
     copyFileSync(join(root, 'clock', name), join(dir, name))
   }
+  copyFileSync(join(root,'.build/trim.json'), join(dir,'trim.json'))
 
-  const readme = readFileSync(join(root, 'README.md'), 'utf8')
-  const names = new Set(Array.from(readme.matchAll(/\/art\/([a-z0-9-]+\.svg)\?v=/g), match => match[1]))
-  if (names.size !== 34) throw new Error('Unexpected README image count: '+names.size)
-  for (const theme of ['night','noel']) {
-    const from = join(root, 'docs/art', theme === 'night' ? 'night' : '')
-    const to = join(dir, 'scenes', theme)
-    mkdirSync(to, {recursive:true})
-    for (const file of names) copyFileSync(join(from, file.replace(/^still-/, 'still/')), join(to, file))
+  const media = new Map()
+  function intern(data) {
+    if (!media.has(data)) {
+      media.set(data, media.size)
+      writeFileSync(join(dir,'scenes',media.get(data)+'.b64'), data)
+    }
+    return '@@'+media.get(data)+'@@'
+  }
+  for (const {id} of profileTime.editions) {
+    const folder = artDir(id)
+    const files = {}
+    for (const path of readdirSync(folder, {recursive:true, withFileTypes:true})) {
+      if (!path.name.endsWith('.svg')) continue
+      const full = join(path.parentPath, path.name)
+      const rel = relative(folder, full)
+      if (rel.includes('/') && !rel.startsWith('still/')) continue
+      const key = rel.replace(/^still\//, 'still-').slice(0,-4)
+      files[key] = readFileSync(full,'utf8').replace(/data:image\/(?:png|avif);base64,[a-zA-Z0-9+/=]{1800,}/g, intern)
+    }
+    if (!files.lab || !files['still-desk-small']) throw Error('Build the artwork first: '+id)
+    writeFileSync(join(dir,'scenes',id+'.json.gz'), gzipSync(JSON.stringify(files)))
   }
   return dir
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(packageClock())
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log(packageClock())

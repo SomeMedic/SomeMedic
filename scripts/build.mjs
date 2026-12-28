@@ -1,17 +1,28 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { writer } from './common.mjs'
 import { renderRoom } from './room.mjs'
 import { renderDesk } from './frame.mjs'
 import { renderPulse } from './cat.mjs'
+import profileTime from '../clock/season.js'
+import { overlays, atmosphere, clockTrim } from './editions.mjs'
+import { artDir } from './package-clock.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
-for (const winter of [true, false]) {
-  const out = writer(winter ? '../docs/art/' : '../docs/art/night/')
-  renderRoom(winter, out)
-  renderDesk(winter, out)
-  renderPulse(winter, out)
+const trims = {}
+for (const edition of [...profileTime.editions, {id:'night'}]) {
+  const noel = edition.id === 'noel'
+  const theme = noel || edition.id === 'night' ? null : edition
+  const out = writer(edition.id === 'night' ? '../docs/art/night/' : artDir(edition.id)+'/')
+  renderRoom(noel, out, theme, theme && overlays(theme))
+  renderDesk(noel, out, theme)
+  renderPulse(noel, out, theme)
+  if (theme) {
+    trims[theme.id] = clockTrim(theme)
+    out('snow.svg', atmosphere(theme))
+  }
 }
+writeFileSync('../.build/trim.json', JSON.stringify(trims))
 for (const name of ['heart','dots']) copyFileSync('tiles/'+name+'.png', '../docs/art/'+name+'.png')
 copyFileSync('../clock/season.js', '../docs/season.js')
 await import('./layout.mjs')
