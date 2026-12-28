@@ -1,13 +1,14 @@
 import {readFileSync,writeFileSync} from "node:fs";
 import {crc32} from 'node:zlib'
 const host="https://somemedic.github.io/SomeMedic/";
-const clock='https://somemedic-pulse-clock.vercel.app/time.svg?theme=noel';
-// GitHub's /raw/ redirect drops the query, so use the final image URL.
-function art(src){
-  if(src.startsWith('https://'))return src
-  const path='docs/art/'+src+'.svg'
-  const version=crc32(readFileSync('../'+path)).toString(16)
-  return 'https://raw.githubusercontent.com/SomeMedic/SomeMedic/main/'+path+'?v='+version
+const service='https://somemedic-pulse-clock.vercel.app'
+const clock=service+'/time.svg?theme=auto'
+// Change each URL only when one of the two drawings changes.
+function art(src) {
+  if (src.startsWith('https://')) return src
+  const revision = crc32(readFileSync('../docs/art/'+src+'.svg'),
+    crc32(readFileSync('../docs/art/night/'+src+'.svg'))).toString(16)
+  return service+'/art/'+src.replace('/','-')+'.svg?v='+revision
 }
 const reduce='(prefers-reduced-motion: reduce)'
 const mobile='(max-width: 660px)'
@@ -20,12 +21,12 @@ function img(src,alt,width=100,align="middle",responsive=false) {
 }
 const link=(a,b,t)=>`<a href="${a}"${t?' title="'+t+'"':''}>${b}</a>`;
 const row=(v)=>`<p align="center">${v}</p>`;
-const lab=link(host,img('lab','Maxim Gurevich · SomeMedic · CTO at MedVoice &amp; Assist Group · Rust, TypeScript, Python'),'Open the Christmas lab');
-const compact=img('desk','JDE · profile.json, projects.md, stack.toml and pulse.svg · A sleigh over a rotating snow globe',100,'middle',true);
+const lab=link(host,img('lab','Maxim Gurevich · SomeMedic · CTO at MedVoice &amp; Assist Group · Rust, TypeScript, Python'),'Open the lab');
+const compact=img('desk','JDE · profile.json, projects.md, stack.toml and pulse.svg · A rotating Earth at night',100,'middle',true);
 const desk=link(host+'#desk',compact,"Explore the files in JDE")+'<br>'+link(host+'#earth',img(clock,'Local time · UTC+3',100,'top'),'View local time');
 const actionImg=(key,alt,width)=>img(key,alt,width,'top',true);
 const cat=['Feed','Pet','Play'].map((s,i)=>
-  link(host+'#pulse',actionImg('pulse-'+(i+1),['Pulse in a Santa hat and scarf','Watching the snow','Open Pulse'][i],80),"Open Pulse")+
+  link(host+'#pulse',actionImg('pulse-'+(i+1),['Pulse, the lab cat','Pulse’s heartbeat','Open Pulse'][i],80),"Open Pulse")+
   link(host+'?act='+s.toLowerCase()+'#pulse',actionImg(s.toLowerCase(),s+' Pulse',20),s+' Pulse')
 ).join('<br>');
 const projects=link('https://github.com/SomeMedic/JDE',img('ide','JDE — Native IDE for macOS.',50),"JDE")+link('https://github.com/SomeMedic/nic-msi-expert-test',img('expert','Digital Expert — Search PDFs with citations.',50),"Digital Expert");

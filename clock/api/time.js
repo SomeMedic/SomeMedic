@@ -1,5 +1,6 @@
 // The GitHub profile renders an image, so use a server time origin and CSS
 // steps for subsequent minutes. No scripts, location data or API requests.
+const profileTime = require('../season.js')
 const two = n => String(n).padStart(2, '0')
 
 function reel(name, x, count, current) {
@@ -77,9 +78,11 @@ function winterVillage() {
 const village = winterVillage()
 
 function renderClock(ms, theme) {
-  const holiday = theme === 'noel' || theme === 'noel-still'
-  const scene = theme === 'noel-still' ? village.replace('@media(prefers-reduced-motion:reduce)', '@media all') : village
-  const d = new Date(ms + 3 * 3600000)
+  const { local: d, winter } = profileTime(ms)
+  const auto = theme === 'auto' || theme === 'auto-still'
+  const holiday = auto ? winter : theme === 'noel' || theme === 'noel-still'
+  const still = theme === 'noel-still' || theme === 'auto-still'
+  const scene = still ? village.replace('@media(prefers-reduced-motion:reduce)', '@media all') : village
   const h = d.getUTCHours()
   const m = d.getUTCMinutes()
   const seconds = d.getUTCSeconds() + d.getUTCMilliseconds() / 1000

@@ -1,12 +1,13 @@
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 // Embedded SVG media queries don't always follow the parent document.
 // Also expose an explicit still for <picture> and CSS background sources.
-const folder='../docs/art/'
-mkdirSync(folder+'still',{recursive:true})
 export const still = data=>data.replaceAll('@media(prefers-reduced-motion:reduce)', '@media all')
-export function out(name,data) {
-  writeFileSync(folder+name,data)
-  if(!name.startsWith('desk') && !name.includes('/') && name.endsWith('.svg'))writeFileSync(folder+'still/'+name,still(data))
+export function writer(folder) {
+  mkdirSync(folder+'still',{recursive:true})
+  return function out(name,data) {
+    writeFileSync(folder+name,data)
+    if(!name.startsWith('desk') && !name.includes('/') && name.endsWith('.svg'))writeFileSync(folder+'still/'+name,still(data))
+  }
 }
 export const b64 = (file)=>readFileSync(file).toString('base64');
 export const tile = (name)=>'data:image/png;base64,'+b64('tiles/'+name+'.png');

@@ -8,19 +8,19 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = name => readFileSync(name, 'utf8')
 const readme = read('README.md')
 for (const [,src] of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
-  if(src.startsWith('https://somemedic-pulse-clock.vercel.app/')){
-    assert.match(src,/\/time\.svg\?theme=noel(-still)?$/)
+  const asset = new URL(src)
+  assert.equal(asset.origin,'https://somemedic-pulse-clock.vercel.app')
+  if (asset.pathname === '/time.svg') {
+    assert.match(asset.search, /^\?theme=auto(-still)?$/)
     continue
   }
-  const asset = new URL(src)
-  assert.equal(asset.origin,'https://raw.githubusercontent.com')
-  const prefix = '/SomeMedic/SomeMedic/main/'
-  assert(asset.pathname.startsWith(prefix+'docs/art/'))
-  const path=asset.pathname.slice(prefix.length)
-  assert.equal(asset.searchParams.get('v'),crc32(readFileSync(path)).toString(16),path)
+  assert.match(asset.pathname, /^\/art\/[a-z0-9-]+\.svg$/)
+  const file = asset.pathname.slice(5).replace(/^still-/, 'still/')
+  const normal = crc32(readFileSync('docs/art/night/'+file))
+  assert.equal(asset.searchParams.get('v'),crc32(readFileSync('docs/art/'+file),normal).toString(16),file)
 }
 for (const [,file] of read('docs/index.html').matchAll(/(?:src|srcset|href)="([^"]+)"/g))
-  if (!/^(https:|#)/.test(file)) assert(existsSync('docs/'+file),file)
+  if (!/^(https:|#)/.test(file)) assert(existsSync('docs/'+file.split('?')[0]),file)
 for(const [,asset] of read('docs/lab.css').matchAll(/url\((art\/[^)]+)\)/g))
   assert(existsSync('docs/'+asset),asset)
 for (const key of ['feed','pet','play']) {
@@ -30,7 +30,7 @@ for (const key of ['feed','pet','play']) {
 for(const file of readdirSync('docs/art',{recursive:true}).filter(f=>f.endsWith('.svg'))) {
   const svg=read('docs/art/'+file)
   assert(!/<script|<foreignObject|href="https?:/.test(svg),file)
-  const still=file.startsWith('still/')||file==='desk-still.svg'
+  const still=/(^|\/)still\//.test(file)||file.endsWith('desk-still.svg')
   assert(svg.includes(still ? '@media all' : 'prefers-reduced-motion'),file)
   if(still) assert(!svg.includes('image/avif'),file)
   for(const [,id] of svg.matchAll(/(?:xlink:href="|url\()#([-a-z0-9]+)/gi)) assert(svg.includes('id="'+id+'"'),id)
@@ -40,6 +40,7 @@ assert.equal((readme.match(/<source /g)||[]).length,25)
 for(const file of ['desk','desk-small','desk-still','orbit']) {
   const svg=read('docs/art/'+file+'.svg')
   assert.match(svg,/class="convoy"/)
+  if (file!=='orbit') assert(!read('docs/art/night/'+file+'.svg').includes('class="convoy"'))
   assert.equal(svg.includes('image/avif'),file==='desk'||file==='desk-small')
 }
 function run(method='GET',theme) {
@@ -69,4 +70,5 @@ try {
   assert.equal(run('HEAD'),'')
   assert.equal(run('HEAD','noel'),'')
 } finally {Date.now=now}
+await import('./check-seasons.mjs')
 console.log('Profile images, page resources, three actions, SVG references and clock rollovers passed.')
