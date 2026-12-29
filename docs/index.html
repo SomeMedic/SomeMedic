@@ -7,18 +7,21 @@
   <meta name="description" content="Explore Maxim Gurevich’s workspace, say hello to Pulse, and discover JDE and Digital Expert.">
   <title>SomeMedic · The night shift</title>
   <link rel="icon" type="image/png" href="art/heart.png">
-  <link rel="stylesheet" href="lab.css?v=year">
-  <script src="season.js?v=12" defer></script>
-  <script src="lab.js?v=year" defer></script>
+  <link rel="stylesheet" href="lab.css?v=sun">
+  <link rel="stylesheet" href="daylight.css">
+  <script src="daylight.js" defer></script>
+  <script src="season.js?v=sun" defer></script>
+  <script src="lab.js?v=sun" defer></script>
 </head>
 <body>
 <main>
   <nav aria-label="Lab navigation">
     <a href="https://github.com/SomeMedic">← GitHub</a>
-    <a href="themes/">All themes</a>
+    <a id="gallery" href="themes/">All themes</a>
     <a href="#pulse">Meet Pulse <img width="19" height="19" alt="" src="art/heart.png"></a>
   </nav>
   <p id="preview" hidden><span></span> <a href="./">Return to live</a></p>
+  <div class="light-picker" role="group" aria-label="Time of day"></div>
   <h1><picture><source media="(prefers-reduced-motion: reduce)" srcset="art/night/still/lab.svg"><img class="hero" width="727" height="300" src="art/night/lab.svg" alt="Maxim Gurevich · CTO at MedVoice &amp; Assist Group · Rust, TypeScript, Python"></picture></h1>
   <div id="desk">
     <section class="editor" aria-label="Explore the files in JDE">

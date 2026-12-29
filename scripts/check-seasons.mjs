@@ -25,6 +25,24 @@ const events = [
   [927,'heart'], [1001,'autumn'], [1015,'halloween'], [1101,'autumn'], [1201,'noel']
 ]
 const utc = (y, md) => Date.UTC(y,Math.floor(md/100)-1,md%100) - 10800000
+const cycle = ['night','dawn','day','sunset','dusk','night']
+function checkDay(start) {
+  let instant = start
+  for (const light of cycle) {
+    const point = profileTime(instant)
+    assert.equal(point.light,light)
+    assert(point.nextLight>instant)
+    assert.equal((point.nextLight-start)%900000,0)
+    const before = profileTime(point.nextLight-1)
+    assert.equal(before.light,light)
+    assert.equal(before.nextLight,point.nextLight)
+    instant = point.nextLight
+  }
+  assert(instant > start + 86400000 && instant < start + 86400000*1.5)
+  assert.equal(profileTime(instant).light,'dawn')
+}
+assert.equal(profileTime(utc(2027,621)).nextLight,utc(2027,621)+210*60000)
+assert.equal(profileTime(utc(2027,1221)).nextLight,utc(2027,1221)+450*60000)
 let days = 0
 for (let y = 2026; y <= 2036; y++) {
   for (let i = 0; i < events.length; i++) {
@@ -33,6 +51,7 @@ for (let y = 2026; y <= 2036; y++) {
     const next = events[i+1] ? until : utc(y+1,131)
     for (let start = utc(y,md); start < until; start += 86400000) {
       days++
+      checkDay(start)
       for (const ms of [start,start+86399999]) {
         const value = profileTime(ms)
         assert.equal(value.theme.id, id, value.local.toISOString())
@@ -74,7 +93,7 @@ try {
       .map(path=>path.slice(0,-4).replace('still/','still-'))
     for (const key of names) assert(keys.includes(key),id+'/'+key)
     for (const name of keys) {
-      const expected = readFileSync(artFile(id,name),'utf8')
+      const expected = readFileSync(artFile(id,name,'night'),'utf8')
       const file = sample(scene,{name})
       assert.equal(file.statusCode,200)
       assert(file.body === expected,id+'/'+name+' automatic')
@@ -83,6 +102,37 @@ try {
       assert.match(file.headers['Vercel-CDN-Cache-Control'],/^public, s-maxage=[0-9]+$/)
       files++
     }
+    const timed = keys.filter(profileTime.lit)
+    assert.equal(timed.length,10)
+    let change = profileTime(now).nextLight
+    const outputs = new Map(timed.map(key=>[key,new Set()]))
+    for (const light of profileTime.lights) {
+      if (id!=='birthday') {
+        const file = id + (light==='night' ? '' : '-'+light) + '.jpg'
+        assert(existsSync(join(root,'docs/themes/thumbs',file)),file)
+      }
+      Date.now = () => change-1
+      const previous = sample(scene,{name:'lab'})
+      assert.equal(previous.headers['Vercel-CDN-Cache-Control'],'no-store')
+      Date.now = () => change
+      assert.equal(profileTime(change).light,light)
+      assert(previous.body !== sample(scene,{name:'lab'}).body)
+      for (const name of timed) {
+        const expected = readFileSync(artFile(id,name,light),'utf8')
+        const automatic = sample(scene,{name})
+        assert(automatic.body === expected,[id,name,light].join('/'))
+        const age = Number(automatic.headers['Vercel-CDN-Cache-Control'].split('=')[1])
+        assert(age>0 && change+age*1000<profileTime(change).nextLight)
+        outputs.get(name).add(expected)
+        Date.now = () => utc(2027,319)
+        assert(sample(scene,{name,theme:id,light}).body===expected,'forced '+[id,name,light])
+        Date.now = () => change
+        if (light!=='night') files++
+      }
+      change = profileTime(change).nextLight
+    }
+    for(const [name,variants] of outputs) assert.equal(variants.size,5,id+'/'+name)
+    assert(sample(scene,{name:'cat',light:'day'}).body === sample(scene,{name:'cat',light:'night'}).body)
     const cutoff = profileTime(now).next
     Date.now = () => cutoff-1
     assert.equal(sample(scene,{name:'lab'}).headers['Vercel-CDN-Cache-Control'],'no-store')
@@ -98,6 +148,7 @@ try {
   for (const bad of ['../outside','constructor','__proto__',null,['lab']]) {
     assert.equal(sample(scene,{name:bad}).statusCode,404)
     assert.equal(sample(scene,{theme:bad,name:'lab'}).statusCode,404)
+    if (bad!==null) assert.equal(sample(scene,{light:bad,name:'lab'}).statusCode,404)
   }
   assert.equal(sample(scene,{name:'lab'},'HEAD').body,'')
   assert.equal(sample(clock,{theme:'auto'},'HEAD').body,'')

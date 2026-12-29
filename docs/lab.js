@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id)
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const pinned = profileTime.lookup(new URLSearchParams(location.search).get('theme'))
 let active
+const sunlight = lightPicker(tick)
 const statusText = () => active.status
 const filenames = [
   'profile.json · SomeMedic. Developer tools and AI. Editor JDE on macOS. Pet Pulse.',
@@ -14,8 +15,10 @@ const filenames = [
 const files = [...document.querySelectorAll('[data-file]')]
 
 function art(name, still = false) {
-  if (active.id === 'noel') return 'art/' + (still ? 'still/' : '') + name
-  return 'https://somemedic-pulse-clock.vercel.app/art/' + (still ? 'still-' : '') + name + '?theme=' + active.id
+  const lit = profileTime.lit(name.slice(0,-4))
+  if (!lit && active.id === 'noel') return 'art/' + (still ? 'still/' : '') + name
+  return 'https://somemedic-pulse-clock.vercel.app/art/' + (still ? 'still-' : '') + name + '?theme=' + active.id +
+    (lit ? '&light=' + sunlight.phase : '')
 }
 function showArt(img, name) {
   img.previousElementSibling.srcset = art(name, true)
@@ -65,9 +68,13 @@ function changeSeason(theme) {
     byId('preview').hidden = false
     byId('preview').querySelector('span').textContent = theme.title + ' preview'
   }
+  relight(false)
+}
+
+function relight(litOnly) {
   for (const img of document.querySelectorAll('picture img')) {
     const name = new URL(img.src).pathname.split('/').pop()
-    if (name.endsWith('.svg')) showArt(img, name)
+    if (name.endsWith('.svg') && (!litOnly || profileTime.lit(name.slice(0,-4)))) showArt(img, name)
   }
 }
 
@@ -75,7 +82,10 @@ function tick() {
   const instant = new Date()
   const time = profileTime(instant.getTime())
   const theme = pinned || time.theme
+  const changed = sunlight.sync(time)
   if (active !== theme) changeSeason(theme)
+  else if (changed) relight(true)
+  if (changed) byId('gallery').href = sunlight.link('themes/')
   const local = time.local
   byId('local').dateTime = instant.toISOString()
   byId('local').textContent = local.toISOString().slice(11,19) + ' · UTC+3'
@@ -170,7 +180,10 @@ read()
 showStats()
 const requested = new URLSearchParams(location.search).get('act')
 if (Object.hasOwn(actions,requested)) {
-  history.replaceState(null,'',location.pathname + (pinned ? '?theme=' + pinned.id : '') + '#pulse')
+  const url = new URL(location.href)
+  url.searchParams.delete('act')
+  url.hash = 'pulse'
+  history.replaceState(null,'',url)
   window.addEventListener('load', () => {
     byId('pulse').scrollIntoView({block:'center'})
     interact(requested)

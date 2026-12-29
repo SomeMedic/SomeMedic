@@ -7,7 +7,10 @@ import profileTime from '../clock/season.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const artDir = id => join(root, id === 'noel' ? 'docs/art' : '.build/'+id)
-export const artFile = (id, key) => join(artDir(id), key.replace(/^still-/,'still/')+'.svg')
+export const lightDir = (id, light) => join(root, '.build/light', id, light)
+export const artFile = (id, key, light) => join(
+  light && profileTime.lit(key) ? lightDir(id, light) : artDir(id),
+  key.replace(/^still-/,'still/')+'.svg')
 
 // Desktop, phone and static versions share the same textures. Store just one
 // copy per deployment, then reassemble the self-contained SVG for GitHub.
@@ -37,7 +40,10 @@ export function packageClock() {
       const rel = relative(folder, full)
       if (rel.includes('/') && !rel.startsWith('still/')) continue
       const key = rel.replace(/^still\//, 'still-').slice(0,-4)
-      files[key] = readFileSync(full,'utf8').replace(/data:image\/(?:png|avif);base64,[a-zA-Z0-9+/=]{1800,}/g, intern)
+      const load = file => readFileSync(file,'utf8').replace(/data:image\/(?:png|avif);base64,[a-zA-Z0-9+/=]{1800,}/g, intern)
+      files[key] = profileTime.lit(key)
+        ? Object.fromEntries(profileTime.lights.map(light => [light,load(artFile(id,key,light))]))
+        : load(full)
     }
     if (!files.lab || !files['still-desk-small']) throw Error('Build the artwork first: '+id)
     writeFileSync(join(dir,'scenes',id+'.json.gz'), gzipSync(JSON.stringify(files)))

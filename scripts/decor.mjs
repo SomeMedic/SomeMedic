@@ -33,10 +33,10 @@ export function costume() {
   return hat.image(48,29)+scarf.image(75,101)
 }
 
-export function nightBeforeChristmas() {
+export function nightBeforeChristmas(light) {
   const trim=new Festive(727,300,81)
   // Warm exterior windows, powdered sill and snow on the stonework.
-  for(const x of [329,333,363,368,401,409]) {
+  if (!light) for (const x of [329,333,363,368,401,409]) {
     const y=x<340?173:x<390?159:178
     trim.light(x,y,7,'ff9e41',.52)
     trim.rect(x,y,2,5,'ffd28a')

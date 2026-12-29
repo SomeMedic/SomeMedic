@@ -3,7 +3,8 @@
 const find = selector => document.querySelector(selector)
 const scenes = profileTime.editions
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-let previous, scrollPosition = 0
+let previous, scrollPosition = 0, nextTick
+const sunlight = lightPicker(refresh)
 
 function dates({start, end, id, season}) {
   if (id === 'winter') return 'Jan 31 – end of February'
@@ -22,23 +23,26 @@ function collection() {
       tile.className = 'tile'
       tile.style.setProperty('--accent', t.accent)
       tile.dataset.kind = t.season ? 'seasons' : 'holidays'
-      tile.innerHTML = '<img width="727" height="300" alt="" src="thumbs/' + t.id + '.jpg">' +
+      tile.innerHTML = '<img width="727" height="300" alt="">' +
         '<div class="meta"><h2>' + t.title + '</h2><span></span></div><div class="date">' + dates(t) + '</div>'
-      if (t.id === 'birthday') {
-        // The candle count in the still SVG advances every year.
-        const cake = tile.querySelector('img')
-        cake.addEventListener('error', () => { cake.src = 'thumbs/birthday.jpg' }, {once:true})
-        cake.src = 'https://somemedic-pulse-clock.vercel.app/art/still-lab.svg?theme=birthday'
-      }
+      const img = tile.querySelector('img')
+      img.addEventListener('error', () => { img.src = 'thumbs/' + t.id + '.jpg' }, {once:true})
       grid.append(tile)
     }
   }
   const live = profileTime(Date.now()).theme.id
   for (const tile of grid.children) {
+    const img = tile.querySelector('img')
+    const id = tile.hash.slice(1)
+    const suffix = sunlight.phase === 'night' ? '' : '-' + sunlight.phase
+    const file = id === 'birthday'
+      ? 'https://somemedic-pulse-clock.vercel.app/art/still-lab.svg?theme=birthday&light=' + sunlight.phase
+      : 'thumbs/' + id + suffix + '.jpg'
+    if (img.getAttribute('src') !== file) img.src = file
     const badge = tile.querySelector('.meta span')
     const active = tile.hash === '#' + live
     badge.className = active ? 'live' : 'arrow'
-    badge.textContent = active ? 'Live' : '↗'
+    badge.textContent = active ? (sunlight.forced ? 'Today' : 'Live') : '↗'
   }
 }
 
@@ -58,15 +62,34 @@ for (const button of document.querySelectorAll('[data-filter]')) {
 function showProfile(theme) {
   const template = document.createElement('template')
   template.innerHTML = profileMarkup
-  for (const el of template.content.querySelectorAll('[src], [srcset], [href]')) {
+  applyLight(template.content,theme)
+  find('article').replaceChildren(template.content)
+}
+
+function applyLight(root,theme) {
+  for (const el of root.querySelectorAll('[src], [srcset], [href]')) {
     const attr = el.tagName === 'SOURCE' ? 'srcset' : el.tagName === 'IMG' ? 'src' : 'href'
     const url = new URL(el.getAttribute(attr))
     if (attr === 'href' && url.host !== 'somemedic.github.io') continue
-    const still = url.searchParams.get('theme') === 'auto-still'
+    const still = url.searchParams.get('theme')?.endsWith('-still')
     url.searchParams.set('theme', theme.id + (still ? '-still' : ''))
-    el.setAttribute(attr, url.href)
+    const file = url.pathname.split('/').pop().slice(0,-4)
+    if (profileTime.lit(file)) url.searchParams.set('light',sunlight.phase)
+    const src = attr === 'href' ? sunlight.link(url) : url.href
+    if (src !== el.getAttribute(attr)) el.setAttribute(attr,src)
   }
-  find('article').replaceChildren(template.content)
+  find('#play').href = sunlight.link('../?theme=' + theme.id + '#pulse')
+}
+
+function refresh() {
+  const now = Date.now()
+  const time = profileTime(now)
+  const changed = sunlight.sync(time)
+  find('#meet').href = sunlight.link(previous ? '../?theme=' + previous.id + '#pulse' : '../#pulse')
+  if (previous && changed) applyLight(find('article'),previous)
+  if (!previous) collection()
+  clearTimeout(nextTick)
+  nextTick = setTimeout(refresh,Math.min(time.next,time.nextLight)-now+100)
 }
 
 function show() {
@@ -77,8 +100,8 @@ function show() {
   document.title = 'SomeMedic · ' + (theme ? theme.title : 'A year in the lab')
   if (!theme) {
     find('article').replaceChildren()
-    collection()
     if (previous) {
+      if (!find('.grid').childElementCount) collection()
       const tile = find('.tile[href="#' + previous.id + '"]')
       if (!tile.hidden) tile.focus({preventScroll:true})
       window.scrollTo(0, scrollPosition)
@@ -92,22 +115,30 @@ function show() {
     find('#counter').textContent = (index+1) + ' / ' + count
     find('#title').textContent = theme.title
     find('#dates').textContent = dates(theme)
-    find('#play').href = '../?theme=' + theme.id + '#pulse'
+    sunlight.sync(profileTime(Date.now()))
     showProfile(theme)
     if (!previous) find('#title').focus({preventScroll:true})
     window.scrollTo(0,0)
   }
   previous = theme
+  refresh()
 }
 window.addEventListener('hashchange', show)
 window.addEventListener('keydown', event => {
   if (!previous || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-  const target = {ArrowRight:'#next', ArrowLeft:'#prev', Escape:'.back'}[event.key]
-  if (target) {
+  if (event.key === 'Escape') {
     event.preventDefault()
-    find(target).click()
+    find('.back').click()
+    return
   }
+  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+  if (!step) return
+  // A second keystroke can arrive before the preceding hashchange updates the links.
+  const index = scenes.indexOf(profileTime.lookup(location.hash.slice(1)))
+  if (index < 0) return
+  event.preventDefault()
+  location.hash = scenes[(index + step + scenes.length) % scenes.length].id
 })
-window.addEventListener('pageshow', () => { if (!previous) collection() })
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !previous) collection() })
+window.addEventListener('pageshow', refresh)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh() })
 show()

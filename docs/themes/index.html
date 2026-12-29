@@ -7,15 +7,17 @@
   <meta name="description" content="A living pixel art calendar by SomeMedic. Explore four seasons and eight animated celebrations with Pulse.">
   <title>SomeMedic · A year in the lab</title>
   <link rel="icon" type="image/png" href="../art/heart.png">
-  <link rel="stylesheet" href="themes.css">
-  <script src="../season.js?v=12" defer></script>
-  <script src="profile.js" defer></script>
-  <script src="themes.js" defer></script>
+  <link rel="stylesheet" href="themes.css?v=sun">
+  <link rel="stylesheet" href="../daylight.css">
+  <script src="../daylight.js" defer></script>
+  <script src="../season.js?v=sun" defer></script>
+  <script src="profile.js?v=sun" defer></script>
+  <script src="themes.js?v=sun" defer></script>
 </head>
 <body>
 <header><nav>
   <a class="brand" href="https://github.com/SomeMedic"><img src="../art/heart.png" width="22" height="22" alt="">SomeMedic</a>
-  <a href="../#pulse">Meet Pulse <span aria-hidden="true">↗</span></a>
+  <a id="meet" href="../#pulse">Meet Pulse <span aria-hidden="true">↗</span></a>
 </nav></header>
 <main>
   <section id="collection">
@@ -23,10 +25,13 @@
       <h1>A year in the lab</h1>
       <p>Eight celebrations, four seasons and one very busy cat.</p>
     </div>
+    <div class="tools">
     <div class="toolbar" role="group" aria-label="Filter scenes">
       <button aria-pressed="true" data-filter="all">All <span>12</span></button>
       <button aria-pressed="false" data-filter="holidays">Holidays <span>8</span></button>
       <button aria-pressed="false" data-filter="seasons">Seasons <span>4</span></button>
+    </div>
+    <div class="light-picker" role="group" aria-label="Time of day"></div>
     </div>
     <div class="grid"></div>
     <noscript>JavaScript is needed to explore the animated scenes. <a href="https://github.com/SomeMedic">See the live profile on GitHub.</a></noscript>
@@ -37,6 +42,7 @@
       <div class="paging"><a id="prev" aria-label="Previous theme" href="#">←</a><span id="counter"></span><a id="next" aria-label="Next theme" href="#">→</a></div>
     </div>
     <div class="heading"><h1 id="title" tabindex="-1"></h1><div id="dates"></div></div>
+    <div class="light-picker" role="group" aria-label="Time of day"></div>
     <article aria-label="Animated GitHub profile"></article>
     <a id="play" class="button" href="../">Open the interactive lab ↗</a>
   </section>

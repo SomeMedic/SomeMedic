@@ -6,13 +6,14 @@ const profileTime = require('../season.js')
 // Only keep the latest set in memory. A preview never changes the default.
 let current, files
 const read = file => readFileSync(join(process.cwd(), 'scenes', file))
-function illustration(id, name) {
+function illustration(id, name, light) {
   if (current !== id) {
     files = JSON.parse(gunzipSync(read(id+'.json.gz')))
     current = id
   }
   if (typeof name !== 'string' || !Object.hasOwn(files, name)) return null
-  return files[name].replace(/@@(\d+)@@/g, (_, key) => read(key+'.b64').toString())
+  const drawing = profileTime.lit(name) ? files[name][light] : files[name]
+  return drawing.replace(/@@(\d+)@@/g, (_, key) => read(key+'.b64').toString())
 }
 
 module.exports = function scene(req, res) {
@@ -20,7 +21,8 @@ module.exports = function scene(req, res) {
   const now = Date.now()
   const calendar = profileTime(now)
   const edition = theme === undefined ? calendar.theme : profileTime.lookup(theme)
-  let image = edition && illustration(edition.id, name)
+  const light = req.query?.light ?? calendar.light
+  let image = edition && profileTime.lights.includes(light) && illustration(edition.id, name, light)
   if (!image) {
     res.statusCode = 404
     res.setHeader('Cache-Control', 'no-store')
@@ -31,7 +33,9 @@ module.exports = function scene(req, res) {
     image = image.replaceAll('>v4.0.0<', '>v'+n+'.0.0<')
     if (name.endsWith('lab')) image = image.replaceAll('>4</text>', '>'+n+'</text>')
   }
-  const ttl = Math.min(86400, Math.floor((calendar.next - now) / 1000) - 120)
+  const dynamic = profileTime.lit(name) && req.query?.light === undefined
+  const until = dynamic ? Math.min(calendar.next, calendar.nextLight) : calendar.next
+  const ttl = Math.min(86400, Math.floor((until - now) / 1000) - 120)
   res.setHeader('Cache-Control', 'public, no-cache, max-age=0, must-revalidate')
   res.setHeader('Vercel-CDN-Cache-Control', ttl > 0 ? 'public, s-maxage=' + ttl : 'no-store')
   res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8')

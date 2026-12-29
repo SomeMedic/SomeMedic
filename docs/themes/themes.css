@@ -15,7 +15,10 @@ nav a:hover,footer a:hover,.back:hover{color:var(--accent)}
 .intro{padding:46px 0 27px}
 h1{font-size:clamp(31px,4vw,48px);font-weight:640;letter-spacing:-.045em;line-height:1.15}
 .intro p{margin-top:9px;color:var(--muted);font-size:clamp(14px,1.5vw,17px)}
-.toolbar{justify-content:start;gap:3px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.toolbar{justify-content:start;gap:3px;border-bottom:1px solid var(--line)}
+#detail .light-picker{margin:0 auto 18px}
+@media(max-width:960px){.tools{align-items:stretch;flex-direction:column}.toolbar{width:100%}}
 .toolbar button{font-weight:500;font-size:14px;padding:10px 13px 13px;position:relative;color:var(--muted)}
 .toolbar button:first-child{padding-left:5px}
 .toolbar button:hover,.toolbar button[aria-pressed=true]{color:#fff}

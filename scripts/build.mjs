@@ -6,7 +6,7 @@ import { renderDesk } from './frame.mjs'
 import { renderPulse } from './cat.mjs'
 import profileTime from '../clock/season.js'
 import { overlays, atmosphere, clockTrim } from './editions.mjs'
-import { artDir } from './package-clock.mjs'
+import { artDir, lightDir } from './package-clock.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const trims = {}
@@ -15,6 +15,12 @@ for (const edition of [...profileTime.editions, {id:'night'}]) {
   const theme = noel || edition.id === 'night' ? null : edition
   const out = writer(edition.id === 'night' ? '../docs/art/night/' : artDir(edition.id)+'/')
   renderRoom(noel, out, theme, theme && overlays(theme))
+  if (edition.id !== 'night') {
+    for (const light of profileTime.lights) {
+      const writeLight = writer(lightDir(edition.id, light)+'/')
+      renderRoom(noel, writeLight, theme, theme && overlays(theme, light), light)
+    }
+  }
   renderDesk(noel, out, theme)
   renderPulse(noel, out, theme)
   if (theme) {

@@ -1,0 +1,20 @@
+.light-picker{display:flex;gap:2px;align-items:center;max-width:100%;padding:3px;background:#121821;border:1px solid #2b3442;border-radius:11px;width:fit-content}
+.light-picker:empty{display:none}
+.light-picker button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 11px;font:500 13px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:relative;border:1px solid transparent;border-radius:8px;background:transparent;color:#b1bdcc;cursor:pointer;touch-action:manipulation}
+.light-picker button:hover{background:#212936;color:#fff}
+.light-picker button[aria-pressed=true]{background:#293445;color:#fff;border-color:#45556c}
+.light-picker button:focus-visible{outline:2px solid #99e2ff;outline-offset:2px}
+.light-picker svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.light-picker button[data-time=auto] svg{color:#91e4bc}
+.light-picker button[data-time=dawn] svg{color:#ffac9b}
+.light-picker button[data-time=day] svg{color:#ffda76}
+.light-picker button[data-time=sunset] svg{color:#ff9a59}
+.light-picker button[data-time=dusk] svg{color:#c2a1ff}
+.light-picker button[data-time=night] svg{color:#9fc8fe}
+.light-picker button.now:after{position:absolute;content:"";bottom:1px;left:calc(50% - 2px);width:4px;height:4px;background:#86e2b8;border-radius:50%}
+@media(max-width:610px){
+  .light-picker{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+  .light-picker button{flex-direction:column;padding:5px 0 6px;gap:4px;font-size:11.5px;min-height:46px}
+  .light-picker button.now:after{bottom:0}
+}
+@media(max-width:350px){.light-picker button{font-size:10.5px}}

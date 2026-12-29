@@ -138,7 +138,169 @@ function bough(p,id,x,y,len,dir=1,rise=0,amplitude=8,scale=1) {
   }
 }
 
-function landscape(id) {
+// The same valley in five kinds of light. Keep its geometry independent of
+// sky effects so the peaks, trees and houses line up across time changes.
+const skylight = {
+  dawn:   {sky:['565fba','d992b6','ffb285','ffe29b'], glow:'ffe496', disc:[30,60,12], hills:['b4728c','75557a','563f6b','302648']},
+  day:    {sky:['1762cb','339fea','7cddff','fffaca'], glow:'fff9cb', disc:[42,32,11], hills:['779fc8','447797','234573','152541']},
+  sunset: {sky:['682e76','d0526d','ff933b','ffe278'], glow:'ffcb44', disc:[92,58,14], hills:['c46557','853b58','55254d','271938']},
+  dusk:   {sky:['191952','463b99','9560b0','ff9963'], glow:'ff9970', hills:['76508a','493974','282452','141731']},
+  night:  {sky:['070d29','101b48','1a376b','337198'], glow:'98f0ff', disc:[35,41,11], hills:['2b4676','182d58','121d40','080e24']}
+}
+
+function valleySky(p,id,light) {
+  const {sky,glow,disc}=skylight[light]
+  const night=light==='night', dark=night||light==='dusk'
+  const [cx,cy,r]=disc||[99,86,0]
+  const tint={winter:'7ffaff',spring:'ff97cf',summer:'ffd260',autumn:'ff7c3a'}[id]
+  for(let y=0;y<=100;y++) {
+    const t=Math.min(3,y/(light==='dusk'?26:30)), k=Math.min(2,Math.floor(t))
+    const ink=blend(sky[k],sky[k+1],t-k)
+    p.rect(0,y,p.w,1,blend(ink,tint,.15*(y/100)**2))
+  }
+  if(night&&id==='winter') {
+    for(let x=0;x<p.w;x++) {
+      const edge=48+9*Math.sin(x*.064)+6*Math.sin(x*.12)
+      const ray=.62+.13*Math.sin(x*.41)+p.rng()*.23
+      for(let n=-6;n<42;n++) {
+        const ink=blend('42ffbd','654ce1',Math.max(0,n/42))
+        p.put(x,edge-n,ink,ray*(1-Math.abs(n)/(n>0?42:6))**1.4)
+      }
+    }
+  }
+  if(dark) {
+    for(let i=0;i<(night?96:34);i++) {
+      const x=p.rng()*p.w,y=p.rng()*74
+      if(Math.hypot(x-cx,y-cy)>r+2)p.put(x,y,p.pick(['a1cfff','ffe1e3','ffffff']),.3+p.rng()*.7)
+    }
+  }
+  p.light(cx,cy,night?35:68,glow,night?.44:.84)
+  if(night) {
+    // Leave the sky visible through the dark limb, even over the aurora.
+    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)
+      if(i*i+j*j<=r*r&&(i-5)**2+(j+4)**2>r*r)p.put(cx+i,cy+j,'e7ffff')
+  } else if(disc) {
+    p.light(cx,cy,24,'fff5ab',.98)
+    p.oval(cx,cy,r,r,light==='day'?'ffffeb':'fff9c1')
+    if(light!=='day') {
+      p.rect(cx-r-9,cy+5,2*r+18,1,glow,.58)
+      p.rect(cx-r-4,cy+9,2*r+15,2,glow,.64)
+    }
+  }
+  // Thin clouds at golden hour, deeper cumulus in the blue daytime sky.
+  if(!night)for(let i=0;i<10;i++) {
+    const x=p.rng()*126-6,y=24+p.rng()*51
+    const day=light==='day'
+    if(Math.abs(x-cx)<r+18&&Math.abs(y-cy)<r+(day?16:8))continue
+    const cloud=day?'fcfcff':light==='dusk'?'db85a3':'ffcbab'
+    for(let k=0;k<5;k++) {
+      const h=(day?7:3)*(1-Math.abs(k-2)/3)*(.6+p.rng()*.6)
+      p.oval(x+k*5-10,y-h,4+p.rng()*4,h,cloud,day?.8:.34)
+    }
+    p.rect(x-18,y,34,1,day?'d2e5ff':glow,.75)
+    p.rect(x-10,y+3,25,1,cloud,.6)
+  }
+  if(dark) {
+    const positions=night?[[21,63],[80,35],[100,58],[54,22],[87,71]]:[[30,47],[53,20],[82,33]]
+    return seq(positions.length,i=>{
+      const [x,y]=positions[i]
+      return '<path d="M'+(x-2)+' '+y+'h5v1h-5Z M'+x+' '+(y-2)+'h1v5h-1Z" fill="#fffcde" '+motion('valleyStar '+(3+i*.6)+'s ease-in-out -'+i+'s')+'/>'
+    })
+  }
+  const [x,y]=light==='sunset'?[22,42]:[82,49]
+  return '<g '+motion('valleyFlight 13s ease-in-out')+' fill="#382945">'+
+    '<path d="M'+x+' '+y+'h3v1h3v-1h3v1h-2v1h-2v1h-1v-1h-2v-1H'+x+'Z"/>'+
+    '<path d="M'+(x+11)+' '+(y-7)+'h2v1h1v-1h2v1h-1v1h-3v-1h-1Z M'+(x+13)+' '+(y+5)+'h2v1h1v-1h2v1h-1v1h-3v-1h-1Z"/></g>'
+}
+
+function valley(id,light) {
+  const {hills,glow,disc,sky}=skylight[light]
+  const p=new Sprite(120,190,861)
+  const air=valleySky(p,id,light)
+  const winter=id==='winter', day=light==='day', night=light==='night'
+  const dark=night||light==='dusk'
+  const [cx]=disc||[99]
+  const paint=(color,depth)=>blend(hills[depth],color,day?.78:night?.08:dark?.19:.35)
+  const foliage=palettes[id].leaves
+  const sun=blend(sky[3],glow,.5)
+  const rand=random(77)
+  // A pair of folded ridges. The sun picks out opposite slopes at sunset.
+  for(const [x,y,w] of [[35,78,30],[73,73,32],[107,80,31],[12,69,39],[48,81,25]]) {
+    const side=cx<x?-1:1
+    const lit=blend(hills[0],sun,night?.22:.44)
+    p.poly([[x-w,y+34],[x,y],[x+w,y+34]],hills[0])
+    p.poly([[x,y],[x+side*w,y+34],[x+side*5,y+23],[x+side*6,y+16],[x+side*2,y+12]],lit)
+    if(winter||y<76) {
+      const l=winter?16:9
+      p.poly([[x-l*w/34,y+l],[x,y],[x+l*w/34,y+l],[x+4,y+l*.55],[x+1,y+l*.85],[x-2,y+l*.46]],blend(lit,'ffffff',night?.1:day?.85:.4))
+    }
+  }
+  for(let k=1;k<=2;k++) {
+    const shade=paint(foliage[4-k],k)
+    const edge=blend(shade,sun,day?.31:.19)
+    for(let x=0;x<120;x++) {
+      const y=Math.round(98+k*8+6*Math.sin(x*.063+k*3)+3*Math.sin(x*.106+2*k))
+      p.rect(x,y,1,40,shade)
+      if(x%2)continue
+      const size=Math.round(2+k*rand()*3)
+      if(winter||id==='autumn') {
+        p.poly([[x-3,y+2],[x,y-size],[x+3,y+2]],shade)
+        p.line(x,y-size,x+Math.sign(cx-x),y-size+2,edge)
+      } else {
+        p.oval(x,y,3,size,shade)
+        p.oval(x,y-size+1,2,1,edge,.8)
+      }
+    }
+  }
+  // A narrow stretch of water between the forest and the roofline.
+  for(let y=120;y<148;y++) {
+    p.rect(0,y,p.w,1,blend(sky[2],hills[2],.32+(y-120)*.023))
+    for(let i=0;i<6;i++)p.rect(rand()*120,y,rand()*9+2,1,hills[1],.55)
+    p.rect(cx-6+(rand()-.5)*20,y,5+rand()*13,1,sun,.35+rand()*.55)
+  }
+  const wall=paint('cf937a',3), roof=paint('984652',2)
+  const lights=dark?['ffcb70','ff9c46','ffe6a7']:['eed190','98c7d9','5f8aa3']
+  for(let x=-4;x<p.w;x+=16) {
+    const y=135+Math.round(rand()*12)
+    p.rect(x+2,y-10,3,10,hills[3])
+    p.rect(x,y,16,54,wall)
+    p.rect(x+(cx<x?0:10),y,6,54,hills[3],.64)
+    p.poly([[x-1,y+1],[x+8,y-10],[x+17,y+1]],roof)
+    p.line(x-1,y,x+8,y-10,winter?paint('ecffff',0):sun,winter?2:1,.84)
+    p.line(x+8,y-10,x+16,y,winter?paint('bdeaff',1):hills[3],2)
+    for(let r=0;r<6;r++)for(let c=0;c<3;c++) {
+      const wx=x+2+c*5,wy=y+3+r*8
+      p.rect(wx,wy,2,4,hills[3])
+      const lit=rand(),ink=lights[Math.floor(rand()*3)]
+      if(lit<.44) {
+        p.rect(wx,wy,2,3,ink)
+        if(dark)p.light(wx,wy+1,6,ink,.39)
+      }
+    }
+  }
+  // Close silhouettes anchor both sides of the pane.
+  for(const [x,y] of [[1,125],[16,158],[56,165],[96,143]]) {
+    p.rect(x,y+5,2,63,hills[3])
+    for(let n=0;n<12;n++) {
+      const w=3+n*.91, top=y+n*4
+      const shade=paint(foliage[1],3), tip=paint(foliage[3],2)
+      if(winter) {
+        p.poly([[x-w,top+10],[x,top],[x+w,top+10]],shade)
+        p.line(x,top,x-w,top+10,tip,2)
+      } else {
+        const tx=x+(rand()-.5)*w*1.5
+        p.oval(tx,top+3,5,7,shade)
+        p.oval(tx,top,4,3,tip)
+        for(let j=0;j<9;j++)p.rect(tx+rand()*7-4,top+rand()*4-4,2,1,paint(foliage[4],1),.68)
+      }
+    }
+  }
+  return '<g clip-path="url(#window)"><style>@keyframes valleyFlight{50%{transform:translate(8px,-5px)}}@keyframes valleyStar{50%{opacity:.15}}</style>'+
+    p.image(319,9)+'<g transform="translate(319 9)">'+air+'</g></g>'
+}
+
+function landscape(id,light) {
+  if(light)return valley(id,light)
   const {sky,hills}=palettes[id]
   const p=new Sprite(120,190,446)
   for(let y=0;y<p.h;y++){
@@ -404,7 +566,7 @@ function teaSteam(x,y) {
   return seq(3,i=>'<g class="motion" transform="translate('+(x+i*5-4)+' '+y+')"><path d="M0 0l-2 -5 4 -4 -1 -3" stroke="#ffe3af" fill="none" stroke-width="2" opacity="0" '+motion('steam 3.2s steps(23) -'+i+'.1s')+'/></g>')
 }
 
-export function natureRoom({id}){
+export function natureRoom({id},light){
   const p=new Sprite(727,300,309)
   const c=palettes[id]
   p.light(403,93,109,c.glow,.11)
@@ -464,7 +626,7 @@ export function natureRoom({id}){
     scatterAt(556,253,140,24)
     highlights=halo(145,233,30)+teaSteam(154,221)
   }
-  return landscape(id)+p.image()+foreground+breeze(id,727,300,true)+highlights
+  return landscape(id,light)+p.image()+foreground+breeze(id,727,300,true)+highlights
 }
 
 export function natureProject({id},ide){

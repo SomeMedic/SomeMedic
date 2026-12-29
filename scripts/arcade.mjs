@@ -108,7 +108,180 @@ function candle(p,x,y,h) {
   p.light(x,y-h-5,22,'ff8b26',.86)
   p.oval(x,y-h-7,3,6,'ff9836');p.oval(x,y-h-6,2,4,'fffad6')
 }
-function haunted(p,hero,ide) {
+// Window coordinates are local to the 128×200 plate. The mullions occupy
+// x=65..75 and y=89..96. Keep each disc in one unobstructed pane.
+const skies={
+  dawn:   ['49409a','ed859f','ffcd99','f89796',39,67,17,'ffac69'],
+  day:    ['1059c1','359df0','a6eafa','77c0ec',46,43,13,'fff7be'],
+  sunset: ['70259b','f95370','ffbd55','e4508c',96,65,17,'ff9231'],
+  dusk:   ['101247','3e3fa2','ec79a2','ffbc6f',97,49,12,'97adff'],
+  night:  ['030523','17104e','433589','293884',39,53,20,'78aaff']
+}
+function heavens(p,id,light) {
+  const [top,mid,low,horizon,x,y,r,shine]=skies[light]
+  const space=id==='space',moon=light==='night'||light==='dusk'
+  const bands=[[0,top],[54,mid],[light==='dusk'?96:85,low],[106,horizon],[200,top]]
+  for(let i=1;i<bands.length;i++){
+    const [a,c]=bands[i-1],[b,d]=bands[i]
+    p.rect(0,a,p.w,b-a,c)
+    for(let j=a;j<b;j++)p.rect(0,j,p.w,1,d,(j-a)/(b-a))
+  }
+  if(space){
+    for(let j=0;j<135;j++)p.rect(0,j,p.w,1,'030724',Math.max(0,(124-j)/124)*(light==='day'?.68:1))
+  }else if(id==='halloween'){
+    p.rect(0,0,p.w,p.h,'461563',.16)
+    p.light(93,87,86,'f85563',.4)
+  }
+  if(space||moon)cosmos(p,0,0,p.w,98)
+  p.light(x,y,55,shine,.89)
+  p.light(x,y,32,'fff8c4',.73)
+  const harvest=moon&&id==='halloween'
+  const colors=moon?(harvest?['fff2a6','ffb155']:['f1ffff','88bafa']):
+    light==='day'?['ffffff','ffefa7']:['ffffcd','ffba42']
+  for(let j=-r;j<=r;j++){
+    const span=Math.round(Math.sqrt(r*r-j*j))
+    if(id==='code'&&j>0&&j%5>2)continue
+    p.rect(x-span,y+j,span*2+1,1,colors[0])
+    p.rect(x-span,y+j,span*2+1,1,colors[1],((j+r)/(2*r))**2)
+  }
+  if(moon&&id!=='code'){
+    for(const [dx,dy,s] of [[-.44,-.38,.25],[-.22,-.1,.08],[.28,.46,.16],[.5,.1,.1],[-.54,.24,.12]]){
+      p.oval(x+dx*r,y+dy*r,s*r,s*r*.8,harvest?'ed7a37':'74a3e3',.34)
+    }
+  }
+  if(!space){
+    const cloud=light==='day'?'ffffff':moon?'ada8ff':'ffdcbe'
+    for(const [cx,cy] of [[3,57],[78,40],[114,73],[34,82],[61,69]]){
+      for(let j=0;j<11;j++){
+        const dx=p.rng()*36-18,h=1+Math.floor(p.rng()*5)
+        p.rect(cx+dx-7,cy-h+Math.floor(Math.abs(dx)/6),9+p.rng()*15,h,cloud,moon?.085:.23)
+      }
+      p.rect(cx-20,cy+2,38,1,cloud,.34)
+    }
+  }
+}
+function battlements(p,light) {
+  const ink='170d32',slate='301246',rim=light==='day'?'a273a5':'914069'
+  // The lights of the distant village show through the ground fog.
+  for(let x=-3;x<135;x+=11){
+    const y=Math.round(106+13*Math.cos(x/11)+p.rng()*10)
+    p.rect(x-6,y,13,90,'512565',.74)
+    p.poly([[x-9,y],[x+1,y-16],[x+8,y]],'512565',.74)
+    p.rect(x+3,y-13,2,12,'512565')
+    p.rect(x,y+5,2,4,'ffb452')
+  }
+  function spire(x,y,w,h){
+    p.rect(x-w,y,2*w+1,200-y,ink)
+    p.rect(x+1,y,w,200-y,slate)
+    p.rect(x+w,y,1,200-y,rim)
+    p.rect(x-w-1,y+1,2*w+3,2,ink)
+    p.poly([[x-w-4,y],[x-4,y-h*.6],[x+1,y-h],[x+4,y-h*.5],[x+w+4,y]],ink)
+    p.poly([[x+1,y-h],[x+4,y-h*.5],[x+w+2,y],[x,y]],slate)
+    p.line(x+1,y-h-7,x+1,y-h,ink)
+    p.poly([[x+2,y-h-7],[x+12,y-h-5],[x+2,y-h-3]],'aa183f')
+    for(let j=y+6;j<177;j+=13)for(const dx of [-3,2]){
+      if(p.rng()<.23)continue
+      p.light(x+dx,j+3,7,'ff680d',.64)
+      p.rect(x+dx,j+1,2,5,'ff962e')
+      p.rect(x+dx,j,1,4,'fff16c')
+    }
+  }
+  spire(88,112,8,29);spire(19,125,6,24);spire(43,106,9,29)
+  p.rect(18,136,79,65,ink)
+  for(let x=18;x<98;x+=7)p.rect(x,132,4,6,ink)
+  spire(29,142,6,21);spire(55,133,6,23)
+  for(let i=0;i<13;i++){
+    const x=Math.floor(p.rng()*p.w),y=140+p.rng()*36
+    for(let j=0;j<4;j++)p.poly([[x,y-13+j*9],[x-6-j*2,y+11+j*9],[x+6+j*2,y+11+j*9]],'110a27')
+  }
+  const fog=withPixels(166,65)
+  for(let i=0;i<67;i++){
+    const x=fog.rng()*166,y=11+Math.sin(x/20)*4+fog.rng()*42
+    fog.oval(x,y,13+fog.rng()*13,1+fog.rng()*3,'b19aff',.09)
+  }
+  return '<style>@keyframes mistArc{0%,100%{transform:translateX(-10px)}50%{transform:translateX(11px)}}</style>'+
+    layer(fog.image(-19,116),'mist',11,-2,21)+bat(54,51,.84)+bat(32,72,.51)+bat(102,70,.68)
+}
+function earth(p,light) {
+  const [,,,,x,y,,shine]=skies[light]
+  const night=light==='night'||light==='dusk',rise=light==='dawn'||light==='sunset'
+  const center=light==='dawn'?22:91
+  saturn(p,x>64?39:96,51,x>64?19:15,true)
+  const limb=i=>(rise?85:108)+.005*(i-center)**2
+  for(let i=0;i<p.w;i+=4)p.light(i,Math.round(limb(i)),23,'44ceff',.38)
+  if(rise)p.light(x,y+11,59,shine,.97)
+  for(let i=0;i<p.w;i++){
+    const start=Math.round(limb(i))
+    for(let j=start;j<p.h;j++){
+      const depth=j-start,u=i/8,v=Math.sqrt(depth)*1.9
+      const shore=Math.sin(u+Math.sin(v))+.6*Math.sin(2*u-v)+Math.cos(v/2+u/3)+.27*Math.sin(4*u+v*2)
+      const bank=Math.sin(v*2+Math.sin(u/2)*2)+.33*Math.cos(u+v)+.4*Math.cos(u*3-v)+.21*Math.sin(v*7)
+      p.put(i,j,shore>.36?'4eb9ae':'1661b4')
+      if(bank>.6)p.put(i,j,'e4ffff',bank>1?.86:.55)
+      const dark=night?.83:light==='day'?.08:Math.min(.86,.13+Math.abs(i-x)/87+depth/115)
+      p.put(i,j,'061343',dark)
+      if(dark>.57&&Math.abs(shore-.48)<.28&&p.rng()<.24)p.put(i,j,'ffe27a')
+      if(depth<10)p.put(i,j,'42caff',1-depth/10)
+    }
+    p.rect(i,start-1,1,2,'dcffff')
+    if(rise)p.rect(i,start-2,1,5,'fff0a3',Math.max(0,1-Math.abs(x-i)/36))
+  }
+  const twinkles=withPixels(128,100)
+  for(const [i,j] of [[23,28],[58,32],[84,78],[104,30]]){
+    if(Math.hypot(x-i,y-j)>22)star(twinkles,i,j)
+  }
+  const probe=withPixels(21,11)
+  probe.rect(1,5,19,1,'ffc975')
+  for(const i of [0,14]){
+    probe.rect(i,3,7,5,'182858')
+    for(const offset of [1,4])probe.rect(i+offset,3,2,4,'65b4e8')
+    probe.rect(i,3,7,1,'bbf6ff')
+  }
+  probe.rect(8,2,5,7,'844f42');probe.rect(8,2,4,6,'ffb349')
+  probe.rect(8,2,4,3,'fff3db');probe.rect(10,0,1,3,'fff3db')
+  return '<style>@keyframes passArc{0%{transform:translate(-65px,28px) rotate(-28deg)}50%,100%{transform:translate(122px,-38px) rotate(-13deg)}}</style>'+
+    layer(twinkles.image(),'flare',3.6)+local(layer(probe.image(),'pass',26,-5.7,94),23,128)
+}
+function neonCity(p,light) {
+  const dark=light==='night'||light==='dusk'
+  const far=dark?'432888':light==='day'?'3472b7':'a64289'
+  for(let x=0;x<p.w;x+=6){
+    const h=80+Math.floor(p.rng()*42)
+    p.rect(x,h,7,200-h,far,.79)
+    p.rect(x+1,h-5,3,5,far,.79)
+  }
+  const glowDots=withPixels(128,200)
+  for(const [x,y,w,ink] of [[2,83,18,pink],[50,86,17,cyan],[78,91,14,pink],[104,83,21,cyan],[21,114,17,cyan],[37,105,14,pink],[89,116,14,cyan],[6,138,20,pink],[54,132,25,cyan]]){
+    const shade=dark?'140c36':'252555',side=dark?'33195b':'453579'
+    p.rect(x,y,w,200-y,shade);p.rect(x+w-5,y,5,200-y,side)
+    p.rect(x+3,y-4,w-7,5,shade);p.rect(x+5,y-13,1,12,shade)
+    p.rect(x,y,w,1,ink);p.rect(x+w-1,y,1,200-y,ink,.72)
+    p.rect(x+5,y-14,1,2,'ff91a2')
+    star(glowDots,x+5,y-14,'ff4eac',6)
+    for(let j=y+4;j<196;j+=5)for(let i=x+2;i<x+w-5;i+=4){
+      if(p.rng()<.53)p.rect(i,j,2,2,p.pick([ink,'ffea9d','ae8bff']),.44+.56*p.rng())
+    }
+    p.rect(x+1,y+1,1,w,ink)
+    p.light(x+1,y+3,15,ink,.44)
+  }
+  p.light(31,123,23,cyan,.62)
+  p.rect(22,117,18,13,cyan);p.rect(23,118,16,11,'160c3d')
+  p.line(25,120,28,123,cyan);p.line(25,126,28,123,cyan);p.rect(31,125,6,2,pink)
+  let lights=layer(glowDots.image(),'flare',2.8,-.9)
+  if(dark){
+    let rain=''
+    for(let i=0;i<92;i++)rain+='M'+Math.floor(3+p.rng()*136)+' '+Math.floor(p.rng()*240-40)+'l-1 6'
+    lights+=layer('<path class="motion" stroke="#8adcff" opacity=".35" d="'+rain+'"/>','rain',.88,0,38)
+  }
+  return lights
+}
+function arcadeWindow(id,light) {
+  const p=withPixels(128,200,27)
+  heavens(p,id,light)
+  const details=({halloween:battlements,space:earth,code:neonCity})[id](p,light)
+  return '<g clip-path="url(#window)">'+local(p.image()+details,316,0)+'</g>'
+}
+function haunted(p,hero,ide,light) {
   const w=p.w,h=p.h
   const violet='b32fff'
   p.light(w-42,70,85,violet,.43)
@@ -116,14 +289,17 @@ function haunted(p,hero,ide) {
   web(p,w,0,-1)
   let layers=''
   if(hero){
-    const sky=withPixels(128,198)
-    for(let i=0;i<198;i++)sky.rect(0,i,128,1,i<96?'592172':'44145b',.45)
-    sky.light(50,55,70,'ff7531',.95)
-    sky.oval(50,55,26,26,'ff9a46')
-    sky.oval(49,54,25,25,'ffdb83')
-    for(let i=0;i<12;i++)sky.oval(34+sky.rng()*28,39+sky.rng()*30,4,2,'ffad4c',.43)
-    for(let i=0;i<7;i++)sky.rect(5+sky.rng()*77,54+sky.rng()*21,30,2,'c38275',.35)
-    layers+='<g clip-path="url(#window)">'+sky.image(311,0)+bat(378,49,1.13)+bat(352,69,.57)+bat(425,110,.84)+'</g>'
+    if(light)layers+=arcadeWindow('halloween',light)
+    else {
+      const sky=withPixels(128,198)
+      for(let i=0;i<198;i++)sky.rect(0,i,128,1,i<96?'592172':'44145b',.45)
+      sky.light(50,55,70,'ff7531',.95)
+      sky.oval(50,55,26,26,'ff9a46')
+      sky.oval(49,54,25,25,'ffdb83')
+      for(let i=0;i<12;i++)sky.oval(34+sky.rng()*28,39+sky.rng()*30,4,2,'ffad4c',.43)
+      for(let i=0;i<7;i++)sky.rect(5+sky.rng()*77,54+sky.rng()*21,30,2,'c38275',.35)
+      layers+='<g clip-path="url(#window)">'+sky.image(311,0)+bat(378,49,1.13)+bat(352,69,.57)+bat(425,110,.84)+'</g>'
+    }
     spider(p,202,53)
     for(let x=0;x<290;x++){
       const y=Math.floor(6+14*Math.abs(Math.sin(x/43)))
@@ -161,14 +337,17 @@ function haunted(p,hero,ide) {
   return p.image()+layers
 }
 
-function saturn(p,x,y,r) {
+function saturn(p,x,y,r,opaque=false) {
   p.light(x,y,Math.floor(2*r),'fe8f64',.55)
   for(let j=-r;j<=r;j++){
     const len=Math.sqrt(r*r-j*j)
     const c=['ffebc4','ffa75d','ffbf71','f98a54','d56260','fc9164','ffa24c','ffca83','fd9961'][Math.floor((j+r)/4)%9]
     for(let i=-len;i<=len;i++){
       const nx=i/r,ny=j/r
-      const b= Math.max(0,Math.sqrt(1-nx*nx-ny*ny)*.49-nx*.47-ny*.35)
+      // At the limb, rounding can put a sample fractionally outside the
+      // sphere. Old transparent sprites keep their original edge pixels.
+      const z2=1-nx*nx-ny*ny
+      const b=Math.max(0,Math.sqrt(opaque?Math.max(0,z2):z2)*.49-nx*.47-ny*.35)
       p.put(x+i,y+j,c)
       p.put(x+i,y+j,'170f4e',Math.pow(1-b,2)*.83)
     }
@@ -243,25 +422,28 @@ function hull(p,side) {
     p.rect(x+56,y+4*s,5,2,'ff7c36')
   }
 }
-function flight(p,hero,ide) {
+function flight(p,hero,ide,light) {
   let scene=''
   if(hero){
-    const sky=withPixels(130,200)
-    sky.rect(0,0,130,200,'04061d')
-    sky.light(90,53,86,'3957bd',.46)
-    sky.light(18,100,72,'d855ba',.42)
-    cosmos(sky,0,0,130,182)
-    saturn(sky,57,59,28)
-    for(let x=0;x<130;x++){
-      const y=145+.003*(x-92)**2
-      sky.rect(x,y,1,60,'0c2c65')
-      sky.rect(x,y,1,9,'1352ad')
-      sky.rect(x,y,1,4,'66d3ff')
-      sky.rect(x,y,1,1,'d3fffe')
-      if(x%4===0) sky.light(x,Math.floor(y)-3,24,'6cafff',.28)
-      if(x%6===0)sky.rect(x,y+4+sky.rng()*5,15,2,'bfffff',.37)
+    if(light)scene+=arcadeWindow('space',light)
+    else {
+      const sky=withPixels(130,200)
+      sky.rect(0,0,130,200,'04061d')
+      sky.light(90,53,86,'3957bd',.46)
+      sky.light(18,100,72,'d855ba',.42)
+      cosmos(sky,0,0,130,182)
+      saturn(sky,57,59,28)
+      for(let x=0;x<130;x++){
+        const y=145+.003*(x-92)**2
+        sky.rect(x,y,1,60,'0c2c65')
+        sky.rect(x,y,1,9,'1352ad')
+        sky.rect(x,y,1,4,'66d3ff')
+        sky.rect(x,y,1,1,'d3fffe')
+        if(x%4===0) sky.light(x,Math.floor(y)-3,24,'6cafff',.28)
+        if(x%6===0)sky.rect(x,y+4+sky.rng()*5,15,2,'bfffff',.37)
+      }
+      scene+='<g clip-path="url(#window)">'+sky.image(316,0)+glow(405,38,19,'moon',2.4)+'</g>'
     }
-    scene+='<g clip-path="url(#window)">'+sky.image(316,0)+glow(405,38,19,'moon',2.4)+'</g>'
     hull(p,true);hull(p,false)
     cosmos(p,13,17,289,24)
     cosmos(p,450,11,265,99)
@@ -376,7 +558,7 @@ function mesh(width,y,height) {
     '<g clip-path="url(#retro-floor)"><path d="M0 '+y+'h'+width+'v'+height+'H0Z" fill="#100832" opacity=".83"/><path d="'+path+'" stroke="#ac4aff" opacity=".76"/>'+
     layer('<path d="'+cross+'" stroke="#ff149e" opacity=".73"/>','grid',2)+'<path d="M0 '+y+'h'+width+'" stroke="#5adeff" opacity=".9"/></g>'
 }
-function synth(p,hero,ide) {
+function synth(p,hero,ide,light) {
   let scene=''
   p.rect(0,0,p.w,p.h,'1d0053',.14)
   p.light(p.w-12,84,92,pink,.51)
@@ -386,11 +568,14 @@ function synth(p,hero,ide) {
     p.rect(x===3?x:p.w-35,4,32,2,c)
   }
   if(hero){
-    const city=withPixels(128,200)
-    skyline(city,128,200)
-    let rain=''
-    for(let i=0;i<190;i++)rain+='M'+Math.floor(330+p.rng()*138)+' '+Math.floor(5+p.rng()*197)+'l-1 7'
-    scene+='<g clip-path="url(#window)">'+city.image(313,0)+layer('<path stroke="#9aeaff" opacity=".56" d="'+rain+'"/>','rain',.62,0,30)+'</g>'
+    if(light)scene+=arcadeWindow('code',light)
+    else {
+      const city=withPixels(128,200)
+      skyline(city,128,200)
+      let rain=''
+      for(let i=0;i<190;i++)rain+='M'+Math.floor(330+p.rng()*138)+' '+Math.floor(5+p.rng()*197)+'l-1 7'
+      scene+='<g clip-path="url(#window)">'+city.image(313,0)+layer('<path stroke="#9aeaff" opacity=".56" d="'+rain+'"/>','rain',.62,0,30)+'</g>'
+    }
     for(let i=0;i<4;i++){
       p.line(8,6+i*5,167-i*17,6+i*5,i%2?pink:cyan,2)
       const x=178-i*17
@@ -427,9 +612,9 @@ function synth(p,hero,ide) {
   for(let y=1;y<p.h;y+=4)p.rect(0,y,p.w,1,'130028',hero&&y>82&&y<204?.07:.18)
   return p.image()+scene+mesh(p.w,hero?267:186,hero?33:13)
 }
-function draw(theme,hero,ide) {
+function draw(theme,hero,ide,light) {
   const p=withPixels(hero?727:ide?352:357,hero?300:199,hero?300:ide?75:46)
-  return motion+({space:flight,code:synth,halloween:haunted})[theme.id](p,hero,ide)
+  return motion+({space:flight,code:synth,halloween:haunted})[theme.id](p,hero,ide,light)
 }
-export function arcadeRoom(theme) { return draw(theme,true,false) }
+export function arcadeRoom(theme,light) { return draw(theme,true,false,light) }
 export function arcadeProject(theme,ide) { return draw(theme,false,ide) }

@@ -19,7 +19,7 @@ picture,img{display:block;width:100%;height:auto}
 a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .decorated body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background:radial-gradient(ellipse at 50% 5%,#232c41,transparent 70%),var(--snow) repeat center top;
+  background:radial-gradient(ellipse at 50% 5%,var(--sky,#232c41),transparent 70%),var(--snow) repeat center top;
   opacity:.48}
 button{background:none;border:0;padding:0;cursor:pointer;font:inherit}
 main{max-width:908px;margin:auto;padding:0 clamp(13px,3vw,28px)}
@@ -102,3 +102,9 @@ footer{margin-top:24px;border-top:1px solid #30363d;font-size:12px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+.light-picker{margin:0 auto 20px}
+:root[data-light=dawn]{--sky:#523342}
+:root[data-light=day]{--sky:#254662}
+:root[data-light=sunset]{--sky:#563124}
+:root[data-light=dusk]{--sky:#362c54}

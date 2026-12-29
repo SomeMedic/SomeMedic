@@ -19,6 +19,28 @@ const editions = [
 const byTheme = Object.fromEntries(editions.map(item => [item.id, item]))
 const offset = 3 * 3600000
 
+const lights = ['dawn','day','sunset','dusk','night']
+const minute = 60000
+const day = 1440 * minute
+
+// Artistic daylight in UTC+3. The longest days are in June. Round the shift
+// to a quarter hour so transitions have predictable, readable local times.
+function schedule(midnight) {
+  const solstice = Date.UTC(new Date(midnight).getUTCFullYear(), 5, 21)
+  const shift = 15 * Math.round(8 * Math.cos(2 * Math.PI * (midnight - solstice) / (365.2425 * day)))
+  return [330-shift, 450-shift, 1050+shift, 1140+shift, 1230+shift]
+}
+
+function daylight(local) {
+  const midnight = Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate())
+  const times = schedule(midnight)
+  const elapsed = (local.getTime()-midnight)/minute
+  const index = times.findLastIndex(t => elapsed >= t)
+  const light = index < 0 ? 'night' : lights[index]
+  const until = times[index+1] ?? 1440 + schedule(midnight+day)[0]
+  return {light, nextLight:midnight + until*minute - offset}
+}
+
 function profileTime(ms) {
   const local = new Date(ms + offset)
   const year = local.getUTCFullYear()
@@ -34,9 +56,11 @@ function profileTime(ms) {
       if (!other.season && other.start > date) next = Math.min(next, boundary(year, other.start))
     }
   }
-  return { local, theme, next }
+  return { local, theme, next, ...daylight(local) }
 }
 
+profileTime.lights = lights
+profileTime.lit = name => /^(?:still-)?(?:lab|(?:ide|expert)(?:-scene)?)$/.test(name)
 profileTime.editions = editions
 profileTime.lookup = key => typeof key === 'string' && Object.hasOwn(byTheme, key) ? byTheme[key] : null
 profileTime.anniversary = local => local.getUTCFullYear() - 2023

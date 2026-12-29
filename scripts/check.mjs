@@ -18,7 +18,9 @@ for (const [,src] of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
   }
   assert.match(asset.pathname, /^\/art\/[a-z0-9-]+\.svg$/)
   const key = asset.pathname.slice(5,-4)
-  const revision = profileTime.editions.reduce((sum,t)=>crc32(readFileSync(artFile(t.id,key)),sum),0)
+  const variants = profileTime.editions.flatMap(t=>
+    (profileTime.lit(key) ? profileTime.lights : [undefined]).map(phase=>artFile(t.id,key,phase)))
+  const revision = variants.reduce((sum,file)=>crc32(readFileSync(file),sum),0)
   assert.equal(asset.searchParams.get('v'),revision.toString(16),key)
 }
 for (const [,file] of read('docs/index.html').matchAll(/(?:src|srcset|href)="([^"]+)"/g))

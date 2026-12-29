@@ -9,8 +9,12 @@ const clock=service+'/time.svg?theme=auto'
 function art(src) {
   if (src.startsWith('https://')) return src
   const key = src.replace('/','-')
-  const revision = profileTime.editions.reduce((sum, t) =>
-    crc32(readFileSync(artFile(t.id,key)),sum), 0).toString(16)
+  const lights = profileTime.lit(key) ? profileTime.lights : [undefined]
+  let checksum = 0
+  for (const {id} of profileTime.editions) {
+    for (const light of lights) checksum = crc32(readFileSync(artFile(id, key, light)),checksum)
+  }
+  const revision = checksum.toString(16)
   return service+'/art/'+src.replace('/','-')+'.svg?v='+revision
 }
 const reduce='(prefers-reduced-motion: reduce)'

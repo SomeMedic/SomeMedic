@@ -8,7 +8,7 @@ import { skyBadge, skyFooter } from './sky.mjs'
 
 // Keep the room, screens and contents of the desk in their original positions.
 // The extra scenery is rendered directly into each image before publication.
-export function overlays(theme) {
+export function overlays(theme, light) {
   const [room, project] = theme.season ? [natureRoom, natureProject]
     : ['halloween','space','code'].includes(theme.id) ? [arcadeRoom, arcadeProject]
     : [festivalRoom, festivalProject]
@@ -19,7 +19,7 @@ export function overlays(theme) {
   const tint = '<rect width="100%" height="100%" fill="url(#rim)"/>'
   return {
     defs,
-    hero: tint + room(theme) + miniCostume(theme),
+    hero: tint + room(theme, light) + miniCostume(theme),
     ide: tint + project(theme, true),
     expert: tint + project(theme, false),
     corner: skyBadge(theme)
