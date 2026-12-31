@@ -60,7 +60,7 @@ function profileTime(ms) {
 }
 
 profileTime.lights = lights
-profileTime.lit = name => /^(?:still-)?(?:lab|(?:ide|expert)(?:-scene)?)$/.test(name)
+profileTime.lit = name => /^(?:still-)?(?:lab|yukon|(?:ide|expert)(?:-scene)?)$/.test(name)
 profileTime.editions = editions
 profileTime.lookup = key => typeof key === 'string' && Object.hasOwn(byTheme, key) ? byTheme[key] : null
 profileTime.anniversary = local => local.getUTCFullYear() - 2023

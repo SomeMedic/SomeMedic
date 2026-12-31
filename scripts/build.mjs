@@ -2,6 +2,7 @@ import { copyFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { writer } from './common.mjs'
 import { renderRoom } from './room.mjs'
+import { renderYukon } from './yukon.mjs'
 import { renderDesk } from './frame.mjs'
 import { renderPulse } from './cat.mjs'
 import profileTime from '../clock/season.js'
@@ -15,10 +16,13 @@ for (const edition of [...profileTime.editions, {id:'night'}]) {
   const theme = noel || edition.id === 'night' ? null : edition
   const out = writer(edition.id === 'night' ? '../docs/art/night/' : artDir(edition.id)+'/')
   renderRoom(noel, out, theme, theme && overlays(theme))
+  const valley = edition.id === 'night' ? profileTime.lookup('winter') : edition
+  renderYukon(out, valley, 'night')
   if (edition.id !== 'night') {
     for (const light of profileTime.lights) {
       const writeLight = writer(lightDir(edition.id, light)+'/')
       renderRoom(noel, writeLight, theme, theme && overlays(theme, light), light)
+      renderYukon(writeLight, valley, light)
     }
   }
   renderDesk(noel, out, theme)

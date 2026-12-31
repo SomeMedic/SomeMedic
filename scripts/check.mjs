@@ -35,14 +35,20 @@ for (const folder of ['docs/art','.build']) {
   for (const file of readdirSync(folder,{recursive:true}).filter(f=>f.endsWith('.svg'))) {
     const svg=read(folder+'/'+file)
     assert(!/<script|<foreignObject|href="https?:/.test(svg),file)
+    if(file.endsWith('yukon.svg')) assert.doesNotMatch(svg, /&(?!amp;|lt;|gt;|quot;|apos;|#\d+;)/,file)
     const still=/(^|\/)still\//.test(file)||file.endsWith('desk-still.svg')
     assert(svg.includes(still ? '@media all' : 'prefers-reduced-motion'),file)
     if(still) assert(!svg.includes('image/avif'),file)
     for(const [,id] of svg.matchAll(/(?:xlink:href="|url\()#([-a-z0-9]+)/gi)) assert(svg.includes('id="'+id+'"'),id)
   }
 }
-assert.equal((readme.match(/<img /g)||[]).length,11)
-assert.equal((readme.match(/<source /g)||[]).length,25)
+assert.equal((readme.match(/<img /g)||[]).length,12)
+assert.equal((readme.match(/<source /g)||[]).length,26)
+for (const page of [readme, read('docs/index.html')]) {
+  const projects = [...page.matchAll(/href="https:\/\/github.com\/SomeMedic\/([^"]+)"/g)]
+  assert.deepEqual(projects.map(m=>m[1]),['Yukon','JDE','nic-msi-expert-test'])
+  assert.match(page.slice(projects[0].index, projects[1].index), /yukon\.svg[^>]*width="(?:100%|727)"/)
+}
 for(const file of ['desk','desk-small','desk-still','orbit']) {
   const svg=read('docs/art/'+file+'.svg')
   assert.match(svg,/class="convoy"/)

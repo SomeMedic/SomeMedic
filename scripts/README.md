@@ -27,7 +27,7 @@ Each of the twelve themes has five views of the same room. The schedule uses a s
 | Dusk | 21:00 | 17:00 |
 | Night | 22:30 | 18:30 |
 
-`lighting.mjs` grades the interior textures and projects the light across the desk, the lamp and the two projects. `village.mjs`, `nature.mjs` and `arcade.mjs` draw the views through the window. The build writes the five sets to `.build/light/<theme>/<light>/`. Both the animated and the still versions use the same window and lighting.
+`lighting.mjs` grades the interior textures and projects the light across the desk, the lamp, JDE and Digital Expert. `village.mjs`, `nature.mjs` and `arcade.mjs` draw the views through the window. The build writes the five sets to `.build/light/<theme>/<light>/`. Both the animated and the still versions use the same window and lighting.
 
 The [gallery](https://somemedic.github.io/SomeMedic/themes/) and [interactive lab](https://somemedic.github.io/SomeMedic/) follow the clock while open. A [sunset preview](https://somemedic.github.io/SomeMedic/themes/?light=sunset#summer) changes only that URL. Select Auto to return to the current light. The clock always shows the actual local time.
 
@@ -43,6 +43,7 @@ node scripts/check.mjs
 The build writes the Christmas illustrations to `docs/art/`, the original lab fallback to `docs/art/night/` and the other eleven editions to the ignored `.build/` directory. It copies the calendar to GitHub Pages, generates the README and reuses the same HTML in the [gallery](https://somemedic.github.io/SomeMedic/themes/). The tests check the five lighting transitions on every calendar day from 2026 to 2036, the live and forced SVGs, clock rollover, resources and links.
 
 * `room.mjs` draws the lab and project cards. `editions.mjs` composes the extra artwork from `nature.mjs`, `festival.mjs` and `arcade.mjs`.
+* `yukon.mjs` draws the full-width Yukon link. `yukon-valley.mjs` paints the landscape for the selected light and `yukon-browser.mjs` reuses it as the browser wallpaper. The new tab remains visible with reduced motion. The mark in `tiles/yukon.svg` is the [Yukon app icon](https://github.com/SomeMedic/Yukon/blob/main/assets/brand/yukon/source/app-icon.svg).
 * `frame.mjs` handles the editor, the rotating Earth, phone layouts and reduced motion. `sky.mjs` adds editor details, orbital illustrations and decorations beside the clock.
 * `cat.mjs` and `wardrobe.mjs` draw Pulse, the action buttons, themed costumes and the ECG. Keep the two picture links in each row adjacent so the separate controls line up.
 * `decor.mjs`, `holiday.mjs`, `stockings.mjs` and `orbit.mjs` supply the Christmas tree, village, sleigh, stockings and lights. Seeded textures line up across image seams.

@@ -8,12 +8,12 @@ const fileNames=['profile.json','projects.md','stack.toml','pulse.svg'];
 export function renderDesk(winter, out, theme=null) {
   const tabs=[
   ['{','  "handle": "SomeMedic",','  "focus": "Developer tools & AI",','  "editor": "JDE",','  "os": "macOS",','  "pet": "Pulse"','}'],
-  ['# Projects','','## JDE','Native IDE for macOS.','','## Digital Expert','Search PDFs with citations.'],
+  ['# Projects','## Yukon','Rust browser with Chromium','## JDE','Native IDE for macOS.','## Digital Expert','Search PDFs with citations.'],
   ['[desktop]','language = "Rust"','ui = "GPUI"','','[services]','api = "TypeScript"','ml = "Python"'],
   ['<svg viewBox="0 0 120 120">','  <title>Pulse</title>','  <desc>',winter ? '    Watching the snow.' : '    Watching the build.','  </desc>','  <use href="#cat" />','</svg>']
   ];
   if(theme) {
-    tabs[1]=['# Projects','JDE · native macOS','Digital Expert · PDF','',...editorNotes(theme)]
+    tabs[1]=['# Projects','Yukon · web browser','JDE · native macOS','Digital Expert · PDF',...editorNotes(theme)]
     tabs[3][3]='    '+theme.status+'.'
   }
   const encode=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

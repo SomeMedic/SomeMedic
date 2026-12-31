@@ -62,13 +62,13 @@ svg {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 <text x="23" y="105" font-size="18.8" fill="#a9b0bf" >1</text>
 <text x="50" y="105" font-size="18.8" fill="#f3f6fc" ><tspan fill="#90dbff"># Projects</tspan></text>
 <text x="23" y="128" font-size="18.8" fill="#a9b0bf" >2</text>
-<text x="50" y="128" font-size="18.8" fill="#f3f6fc" ><tspan fill="#ffb787"></tspan></text>
+<text x="50" y="128" font-size="18.8" fill="#f3f6fc" ><tspan fill="#90dbff">## Yukon</tspan></text>
 <text x="23" y="151" font-size="18.8" fill="#a9b0bf" >3</text>
-<text x="50" y="151" font-size="18.8" fill="#f3f6fc" ><tspan fill="#90dbff">## JDE</tspan></text>
+<text x="50" y="151" font-size="18.8" fill="#f3f6fc" ><tspan fill="#ffb787">Rust browser with Chromium</tspan></text>
 <text x="23" y="174" font-size="18.8" fill="#a9b0bf" >4</text>
-<text x="50" y="174" font-size="18.8" fill="#f3f6fc" ><tspan fill="#ffb787">Native IDE for macOS.</tspan></text>
+<text x="50" y="174" font-size="18.8" fill="#f3f6fc" ><tspan fill="#90dbff">## JDE</tspan></text>
 <text x="23" y="197" font-size="18.8" fill="#a9b0bf" >5</text>
-<text x="50" y="197" font-size="18.8" fill="#f3f6fc" ><tspan fill="#ffb787"></tspan></text>
+<text x="50" y="197" font-size="18.8" fill="#f3f6fc" ><tspan fill="#ffb787">Native IDE for macOS.</tspan></text>
 <text x="23" y="220" font-size="18.8" fill="#a9b0bf" >6</text>
 <text x="50" y="220" font-size="18.8" fill="#f3f6fc" ><tspan fill="#90dbff">## Digital Expert</tspan></text>
 <text x="23" y="243" font-size="18.8" fill="#a9b0bf" >7</text>

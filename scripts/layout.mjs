@@ -37,7 +37,8 @@ const cat=['Feed','Pet','Play'].map((s,i)=>
   link(host+'?act='+s.toLowerCase()+'#pulse',actionImg(s.toLowerCase(),s+' Pulse',20),s+' Pulse')
 ).join('<br>');
 const projects=link('https://github.com/SomeMedic/JDE',img('ide','JDE — Native IDE for macOS.',50),"JDE")+link('https://github.com/SomeMedic/nic-msi-expert-test',img('expert','Digital Expert — Search PDFs with citations.',50),"Digital Expert");
-const blocks = [lab,desk,cat,projects].map(row).join("\n\n")
+const yukon=link('https://github.com/SomeMedic/Yukon',img('yukon','Yukon — Web browser built with Rust, GPUI and Chromium.'),'Yukon')
+const blocks = [lab,desk,cat,yukon,projects].map(row).join("\n\n")
 const gallery = row(link(host+'themes/', 'Explore all 12 themes →'))
 writeFileSync('../README.md', blocks+'\n\n'+gallery+'\n')
 // The gallery uses the same markup, image versions, links and responsive sources.

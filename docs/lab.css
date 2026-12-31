@@ -74,6 +74,9 @@ progress::-webkit-progress-value{background:var(--mint);transition:width .3s}
 .projects strong{display:block;margin:9px 3px 2px;text-decoration:underline;font-size:19px}
 .projects a:hover strong{color:var(--mint)}
 .projects img{aspect-ratio:1.78;object-fit:cover;border-radius:12px}
+.projects .yukon{grid-column:1/-1}
+.yukon img{aspect-ratio:727/222}
+.yukon:hover{outline:2px solid var(--mint);outline-offset:3px}
 .projects p{color:var(--muted);margin-left:3px}
 footer{margin-top:24px;border-top:1px solid #30363d;font-size:12px}
 @media(max-width:660px){

@@ -8,7 +8,7 @@ const sunlight = lightPicker(tick)
 const statusText = () => active.status
 const filenames = [
   'profile.json · SomeMedic. Developer tools and AI. Editor JDE on macOS. Pet Pulse.',
-  'projects.md · JDE, a native IDE for macOS. Digital Expert, search PDFs with citations.',
+  'projects.md · Yukon, a web browser built with Rust, GPUI and Chromium. JDE, a native IDE for macOS. Digital Expert, search PDFs with citations.',
   'stack.toml · Rust and GPUI for desktop. TypeScript and Python for services.',
   'pulse.svg · Pulse, the lab cat.'
 ]

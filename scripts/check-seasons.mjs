@@ -63,7 +63,7 @@ for (let y = 2026; y <= 2036; y++) {
 
 const readme = readFileSync('README.md', 'utf8')
 const names = Array.from(readme.matchAll(/\/art\/([a-z0-9-]+)\.svg\?v=/g), m => m[1])
-assert.equal(new Set(names).size,34)
+assert.equal(new Set(names).size,36)
 assert.equal(readFileSync('docs/season.js','utf8'),readFileSync('clock/season.js','utf8'))
 assert.equal(JSON.parse(readFileSync('docs/themes/profile.js','utf8').split(' = ').slice(1).join(' = ')),
   readme.slice(0,readme.lastIndexOf('\n\n')))
@@ -103,7 +103,11 @@ try {
       files++
     }
     const timed = keys.filter(profileTime.lit)
-    assert.equal(timed.length,10)
+    assert.equal(timed.length,12)
+    for (const key of ['yukon','still-yukon']) assert(timed.includes(key))
+    for (const key of ['desk','desk-small','tab-1','still-tab-1']) {
+      assert.match(sample(scene,{name:key}).body,/Yukon/)
+    }
     let change = profileTime(now).nextLight
     const outputs = new Map(timed.map(key=>[key,new Set()]))
     for (const light of profileTime.lights) {
